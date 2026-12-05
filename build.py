@@ -9,6 +9,7 @@ import urllib.parse, re, html, shutil, datetime
 import markdown  # pip install markdown
 from pathlib import Path
 from tools import build_tools
+import help_page
 
 # ============================== CONFIG ==============================
 CONFIG = {
@@ -240,7 +241,7 @@ def header(base, is_index=False):
   <div class="wrap">
     <a class="logo" href="{base}index.html" aria-label="{C["SITE_NAME"]} หน้าแรก">{LOGO}<span>{C["SITE_NAME"]}<small>ตลาดรถมือสองทั่วไทย</small></span></a>
     <nav class="main" aria-label="เมนูหลัก">
-      <a href="{home}#buy">ซื้อรถ</a><a href="{home}#sell">ขายรถ</a><a href="{home}#dealers">ดีลเลอร์</a><a href="{base}parts/">อะไหล่</a><a href="{base}tools/index.html">เครื่องมือฟรี</a><a href="{base}articles/index.html">บทความ</a>
+      <a href="{home}#buy">ซื้อรถ</a><a href="{home}#sell">ขายรถ</a><a href="{home}#dealers">ดีลเลอร์</a><a href="{base}parts/">อะไหล่</a><a href="{base}tools/index.html">เครื่องมือฟรี</a><a href="{base}articles/index.html">บทความ</a><a href="{base}help.html">วิธีใช้</a>
     </nav>
     <div class="top-actions"><button class="btn btn-ghost install-btn" type="button" data-install hidden>ติดตั้งแอป</button>{fav}<a class="btn btn-amber" href="{home}#sell">ลงขายรถฟรี</a></div>
   </div>
@@ -258,7 +259,7 @@ def footer(base):
   <div class="wrap">
     <div class="cols">
       <div><h4>{C["SITE_NAME"]}</h4><p style="margin:0;max-width:34ch">ตลาดซื้อขายรถมือสองสำหรับผู้ซื้อ เจ้าของรถ และเต็นท์รถทั่วประเทศไทย</p>
-        <ul style="margin-top:10px"><li><a href="{base}articles/index.html">บทความรถมือสอง</a></li><li><a href="{base}parts/">อะไหล่และของแต่งมือสอง</a></li><li><a href="{base}tools/index.html">เครื่องมือฟรี</a></li><li><a href="{base}tools/car-tax.html">คำนวณภาษีรถยนต์</a></li><li><a href="{base}tools/contract.html">สัญญาซื้อขายรถยนต์</a></li><li><a href="{base}about.html">เกี่ยวกับเรา / ติดต่อ</a></li><li><a href="{base}privacy.html">นโยบายความเป็นส่วนตัว</a></li><li><a href="#" data-consent-open>ตั้งค่าคุกกี้</a></li><li><a href="#" data-install-help>ติดตั้งแอปขับต่อ</a></li></ul></div>
+        <ul style="margin-top:10px"><li><a href="{base}articles/index.html">บทความรถมือสอง</a></li><li><a href="{base}parts/">อะไหล่และของแต่งมือสอง</a></li><li><a href="{base}tools/index.html">เครื่องมือฟรี</a></li><li><a href="{base}tools/car-tax.html">คำนวณภาษีรถยนต์</a></li><li><a href="{base}tools/contract.html">สัญญาซื้อขายรถยนต์</a></li><li><a href="{base}help.html">วิธีใช้</a></li><li><a href="{base}about.html">เกี่ยวกับเรา / ติดต่อ</a></li><li><a href="{base}privacy.html">นโยบายความเป็นส่วนตัว</a></li><li><a href="#" data-consent-open>ตั้งค่าคุกกี้</a></li><li><a href="#" data-install-help>ติดตั้งแอปขับต่อ</a></li></ul></div>
       <div data-demo><h4>ตามยี่ห้อ</h4><ul>{brand_links}</ul></div>
       <div data-demo><h4>ตามจังหวัด</h4><ul>{prov_links}</ul></div>
       <div><h4>ติดต่อ</h4><ul><li data-site="phone">{E(C["CONTACT_PHONE"])}</li><li data-site="email">{E(C["CONTACT_EMAIL"])}</li></ul></div>
@@ -626,6 +627,10 @@ def build():
 
     # ---- about, privacy, 404 ----
     base = ""
+    bc_html, bc_ld = crumbs([("หน้าแรก", "index.html"), ("วิธีใช้", None)], "")
+    page("help.html", f"วิธีใช้ {C['SITE_NAME']} ค้นหารถ ลงขายรถฟรี อะไหล่ และผู้ช่วย AI",
+         f"วิธีใช้ {C['SITE_NAME']} ทีละขั้นตอน ค้นหารถด้วย AI ลงประกาศขายรถและอะไหล่ฟรี เปรียบเทียบรถ เครื่องมือคำนวณ ติดตั้งแอป และคำถามที่พบบ่อย",
+         help_page.body(E, C["CONTACT_EMAIL"]).replace("%%CRUMBS%%", bc_html), base, ld=[bc_ld, help_page.faq_ld()])
     page("about.html", f"เกี่ยวกับเรา และติดต่อ {C['SITE_NAME']}", f"{C['SITE_NAME']} ตลาดซื้อขายรถมือสองออนไลน์ ติดต่อทีมงานได้ทางโทรศัพท์และอีเมล",
          f'''<main class="wrap prose page"><h1>เกี่ยวกับ{C["SITE_NAME"]}</h1>
 <p>{C["SITE_NAME"]} เป็นตลาดออนไลน์สำหรับซื้อขายรถมือสองในประเทศไทย ผู้ซื้อค้นหาและเปรียบเทียบรถจากเต็นท์รถและเจ้าของขายเองได้ฟรี ส่วนเจ้าของรถลงประกาศขายได้โดยไม่มีค่าใช้จ่าย</p>
@@ -654,7 +659,7 @@ def build():
          "/", noindex=True)
 
     # ---- sitemap, robots, ads.txt ----
-    urls = [(D + "/", TODAY, "daily", "1.0"), (f"{D}/about.html", TODAY, "yearly", "0.3"), (f"{D}/privacy.html", TODAY, "yearly", "0.2")]
+    urls = [(D + "/", TODAY, "daily", "1.0"), (f"{D}/help.html", TODAY, "monthly", "0.5"), (f"{D}/about.html", TODAY, "yearly", "0.3"), (f"{D}/privacy.html", TODAY, "yearly", "0.2")]
     urls += [(f"{D}/brand/{brand_slug(b)}.html", TODAY, "daily", "0.8") for b in BRANDS]
     urls += [(f"{D}/province/{PROV_SLUG[p]}.html", TODAY, "daily", "0.8") for p in PROVS]
     if POSTS:

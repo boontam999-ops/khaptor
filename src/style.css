@@ -785,3 +785,21 @@ fieldset.plain legend{font-weight:700;padding-right:8px}
 .demo-note{margin:12px 0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--muted);font-size:13.5px;line-height:1.55}
 .pimg .tag.demo{left:auto;right:10px}
 .pimg .wm-credit{font-size:9.5px}
+/* help page */
+.helppage h1{margin:12px 0 6px}
+.help-toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.help-toc a{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.help-toc a:hover{border-color:var(--amber);color:var(--amber)}
+.help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.help-sec{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 22px;scroll-margin-top:90px}
+.help-sec h2{margin:0 0 10px;font-size:20px}
+.help-sec ol{margin:0;padding-left:22px;line-height:1.7}
+.help-sec li{margin-bottom:6px}
+.help-sec a{color:var(--amber);font-weight:600}
+#faq{margin-top:16px}
+.help-faq{border-top:1px solid var(--line);padding:12px 0}
+.help-faq:first-of-type{border-top:0}
+.help-faq summary{cursor:pointer;font-weight:700}
+.help-faq p{margin:8px 0 0;color:var(--muted);line-height:1.7}
+.help-cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:20px 0 40px;padding:18px 22px;border-radius:20px;background:color-mix(in srgb,var(--amber) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--amber) 30%,var(--line))}
+.help-cta b{display:block;font-size:17px}.help-cta span{color:var(--muted)}
