@@ -1,2 +1,3 @@
 # รถใหม่ที่เขียนบทความแล้ว (งานอัตโนมัติอ่านไฟล์นี้เพื่อกันซ้ำ)
 # รูปแบบ: - YYYY-MM-DD | ยี่ห้อ รุ่น (ปีโฉม) | slug | ลิงก์ทางการ
+- 2026-12-06 | Honda Avancier (2026) | honda-avancier-2026-launch-price | https://www.honda.co.th/avancier
