@@ -869,3 +869,29 @@ fieldset.plain legend{font-weight:700;padding-right:8px}
 .mag-feature .posts{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:900px){.mag-feature .posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.mag-feature .posts{grid-template-columns:1fr}}
+
+/* ---------- ราคาน้ำมันวันนี้ ---------- */
+.fuel-strip{background:#0f1729;color:#e5e7eb;font-size:14px}
+.fuel-strip a{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:9px 0;color:inherit;text-decoration:none}
+.fuel-strip .fs-h{font:700 14px var(--display);color:#facc15}
+.fuel-strip .fs-i b{color:#fff;font-variant-numeric:tabular-nums;margin-left:2px}
+.fuel-strip em{font-style:normal;font-size:12px;margin-left:4px}
+.fuel-strip em.up,.fd.up{color:#f87171}.fuel-strip em.down,.fd.down{color:#4ade80}
+.fuel-strip .fs-more{margin-left:auto;color:#facc15;font-weight:600}
+.fuel-strip[hidden]{display:none}
+.fuel-page h1 span{font-size:.6em;color:var(--muted);font-weight:500;white-space:nowrap}
+.fuel-box{margin:16px 0}
+.fuel-meta{font-size:14px;margin-bottom:8px;color:var(--ink)}
+.fuel-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.fuel-table{width:100%;border-collapse:collapse;font-size:15px}
+.fuel-table th,.fuel-table td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.fuel-table thead th{font-size:13px;color:var(--muted);font-weight:600;background:rgba(127,127,127,.06)}
+.fuel-table tbody tr:last-child>*{border-bottom:0}
+.fuel-table tbody th{font-weight:600}
+.fuel-table .fp{font:700 20px var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+.fuel-table .fp-t{font-variant-numeric:tabular-nums}
+.fd{font-size:13px;font-weight:600;white-space:nowrap}.fd.same{color:var(--muted)}
+.fd.up{color:#dc2626}.fd.down{color:#16a34a}
+.fuel-note{font-size:13px;color:var(--muted);margin-top:8px}
+.fuel-note a{color:inherit}
+@media(max-width:560px){.fuel-strip .fs-more{margin-left:0}.fuel-table th,.fuel-table td{padding:9px 10px}.fuel-table .fp{font-size:17px}}

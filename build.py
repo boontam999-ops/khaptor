@@ -259,7 +259,7 @@ def footer(base):
   <div class="wrap">
     <div class="cols">
       <div><h4>{C["SITE_NAME"]}</h4><p style="margin:0;max-width:34ch">ตลาดซื้อขายรถมือสองสำหรับผู้ซื้อ เจ้าของรถ และเต็นท์รถทั่วประเทศไทย</p>
-        <ul style="margin-top:10px"><li><a href="{base}articles/index.html">บทความรถมือสอง</a></li><li><a href="{base}parts/">อะไหล่และของแต่งมือสอง</a></li><li><a href="{base}tools/index.html">เครื่องมือฟรี</a></li><li><a href="{base}tools/car-tax.html">คำนวณภาษีรถยนต์</a></li><li><a href="{base}tools/contract.html">สัญญาซื้อขายรถยนต์</a></li><li><a href="{base}help.html">วิธีใช้</a></li><li><a href="{base}about.html">เกี่ยวกับเรา / ติดต่อ</a></li><li><a href="{base}privacy.html">นโยบายความเป็นส่วนตัว</a></li><li><a href="#" data-consent-open>ตั้งค่าคุกกี้</a></li><li><a href="#" data-install-help>ติดตั้งแอปขับต่อ</a></li></ul></div>
+        <ul style="margin-top:10px"><li><a href="{base}articles/index.html">บทความรถมือสอง</a></li><li><a href="{base}parts/">อะไหล่และของแต่งมือสอง</a></li><li><a href="{base}tools/index.html">เครื่องมือฟรี</a></li><li><a href="{base}fuel-price.html">ราคาน้ำมันวันนี้</a></li><li><a href="{base}tools/car-tax.html">คำนวณภาษีรถยนต์</a></li><li><a href="{base}tools/contract.html">สัญญาซื้อขายรถยนต์</a></li><li><a href="{base}help.html">วิธีใช้</a></li><li><a href="{base}about.html">เกี่ยวกับเรา / ติดต่อ</a></li><li><a href="{base}privacy.html">นโยบายความเป็นส่วนตัว</a></li><li><a href="#" data-consent-open>ตั้งค่าคุกกี้</a></li><li><a href="#" data-install-help>ติดตั้งแอปขับต่อ</a></li></ul></div>
       <div data-demo><h4>ตามยี่ห้อ</h4><ul>{brand_links}</ul></div>
       <div data-demo><h4>ตามจังหวัด</h4><ul>{prov_links}</ul></div>
       <div><h4>ติดต่อ</h4><ul><li data-site="phone">{E(C["CONTACT_PHONE"])}</li><li data-site="email">{E(C["CONTACT_EMAIL"])}</li></ul></div>
@@ -749,6 +749,33 @@ def build():
              "../", ld=[bc_ld])
 
     # ---- free tools ----
+    # ---- ราคาน้ำมันวันนี้ (ตารางถูกเติมจากฝั่งเซิร์ฟเวอร์ใน functions/_middleware.js) ----
+    fq = [("ราคาน้ำมันในหน้านี้มาจากไหน", "มาจากราคาประกาศขายปลีกของบางจาก (เขตกรุงเทพฯ ยังไม่รวมภาษีบำรุงท้องถิ่น) ระบบดึงใหม่อัตโนมัติทุก 30 นาที ราคาปั๊มอื่นและต่างจังหวัดอาจต่างกันเล็กน้อย"),
+          ("ราคาน้ำมันเปลี่ยนเวลาไหน", "ปกติผู้ค้าน้ำมันประกาศราคาใหม่ช่วงเย็น และมีผลตั้งแต่ 05.00 น. ของวันถัดไป ถ้ามีราคาพรุ่งนี้ประกาศแล้ว ตารางจะแสดงคอลัมน์ \"พรุ่งนี้\" ให้"),
+          ("รถของฉันเติมน้ำมันชนิดไหนได้", "ดูที่ฝาถังน้ำมันหรือคู่มือรถ รถเบนซินรุ่นใหม่ส่วนใหญ่เติม E20 ได้ ส่วน E85 ต้องเป็นรถที่ระบุว่ารองรับเท่านั้น รถดีเซลเติมดีเซลมาตรฐาน (B7) ได้ทุกคัน")]
+    fbody = (f'''<main class="wrap tool-page fuel-page">{crumbs([("หน้าแรก", "index.html"), ("ราคาน้ำมันวันนี้", None)], "")[0]}
+<h1>⛽ ราคาน้ำมันวันนี้ <span data-fuel-date></span></h1>
+<p class="lead">ราคาน้ำมันทุกชนิด ดีเซล แก๊สโซฮอล์ 95, 91, E20, E85 และเบนซินพรีเมียม อัปเดตอัตโนมัติทุกวัน พร้อมเทียบกับเมื่อวาน</p>
+<div data-fuel-table class="fuel-box"><p class="lead">กำลังโหลดราคาน้ำมัน…</p></div>
+<a class="parts-link" href="tools/fuel-cost.html"><b>คำนวณค่าน้ำมันต่อเดือนด้วยราคาวันนี้</b><span>ขับวันละกี่กิโล จ่ายเดือนละเท่าไหร่ และคุ้มไหมถ้าเปลี่ยนเป็นรถ EV →</span></a>
+<div class="prose" style="margin-top:20px">
+<h2>เลือกรถมือสองให้ประหยัดค่าน้ำมัน</h2>
+<p>ค่าน้ำมันเป็นค่าใช้จ่ายประจำที่มากที่สุดของการมีรถ รถที่กินน้ำมันต่างกัน 3 ถึง 4 กม./ลิตร ถ้าขับวันละ 40 กม. อาจต่างกันเดือนละหลายร้อยถึงหลักพันบาท ก่อนซื้อรถมือสองลองใส่อัตราสิ้นเปลืองของรุ่นที่สนใจในเครื่องคำนวณค่าน้ำมัน แล้วเทียบกันได้เลย</p>
+<p><a href="index.html#buy">ค้นหารถมือสองประหยัดน้ำมัน</a> · <a href="tools/compare.html">เปรียบเทียบรถ</a> · <a href="tools/afford.html">เงินเดือนเท่าไหร่ผ่อนรถได้</a></p>
+<h2>คำถามที่พบบ่อย</h2>
+{"".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in fq)}
+</div>
+{share_bar(f"{D}/fuel-price.html", "ราคาน้ำมันวันนี้ อัปเดตทุกวัน")}
+</main>
+<script>(function(){{var b=document.querySelector('[data-fuel-table]');if(!b||!/กำลังโหลด/.test(b.textContent))return;
+fetch('api/fuel').then(function(r){{return r.json()}}).then(function(d){{if(!d.items)throw 0;var h=function(s){{return String(s).replace(/[&<>"]/g,function(c){{return{{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
+b.innerHTML='<div class="fuel-meta"><b>'+h(d.effective||d.date)+'</b></div><div class="fuel-wrap"><table class="fuel-table"><thead><tr><th>ชนิดน้ำมัน</th><th>วันนี้ (บาท/ลิตร)</th></tr></thead><tbody>'+d.items.map(function(o){{return'<tr><th scope="row">'+h(o.name)+'</th><td class="fp">'+o.today.toFixed(2)+'</td></tr>'}}).join('')+'</tbody></table></div>'}}).catch(function(){{b.innerHTML='<p class="lead">ดึงราคาน้ำมันไม่ได้ในขณะนี้</p>'}})}})();</script>''')
+    fuel_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fq]}
+    page("fuel-price.html", "ราคาน้ำมันวันนี้ อัปเดตล่าสุด ทุกชนิด | ขับต่อ",
+         "เช็กราคาน้ำมันวันนี้ ดีเซล แก๊สโซฮอล์ 95 91 E20 E85 และเบนซิน อัปเดตอัตโนมัติทุกวัน เทียบราคาเมื่อวานและพรุ่งนี้ พร้อมคำนวณค่าน้ำมันต่อเดือน",
+         fbody, "", ld=[crumbs([("หน้าแรก", "index.html"), ("ราคาน้ำมันวันนี้", None)], "")[1], fuel_ld])
+
     tool_urls = build_tools(page, crumbs, ad, share_bar, E, C, D, TODAY.year)
 
     # ---- อะไหล่และของแต่ง (/parts/) ----
@@ -800,7 +827,7 @@ def build():
          "/", noindex=True)
 
     # ---- sitemap, robots, ads.txt ----
-    urls = [(D + "/", TODAY, "daily", "1.0"), (f"{D}/help.html", TODAY, "monthly", "0.5"), (f"{D}/about.html", TODAY, "yearly", "0.3"), (f"{D}/privacy.html", TODAY, "yearly", "0.2")]
+    urls = [(D + "/", TODAY, "daily", "1.0"), (f"{D}/help.html", TODAY, "monthly", "0.5"), (f"{D}/fuel-price.html", TODAY, "daily", "0.8"), (f"{D}/about.html", TODAY, "yearly", "0.3"), (f"{D}/privacy.html", TODAY, "yearly", "0.2")]
     urls += [(f"{D}/brand/{brand_slug(b)}.html", TODAY, "daily", "0.8") for b in BRANDS]
     urls += [(f"{D}/province/{PROV_SLUG[p]}.html", TODAY, "daily", "0.8") for p in PROVS]
     if POSTS:

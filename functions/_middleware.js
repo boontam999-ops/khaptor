@@ -2,6 +2,7 @@ import { getSettings, publicView } from "../lib/settings.js";
 import { googleClientId } from "../lib/auth.js";
 import { getLinks, linksHTML } from "../lib/links.js";
 import { getSite, publicSite } from "../lib/site.js";
+import { getFuel, fuelTable, fuelEsc } from "../lib/fuel.js";
 
 const DEMO_PATH = /^\/(cars|brand|province)\//;
 
@@ -54,6 +55,16 @@ export async function onRequest(ctx) {
     const txt = esc(site.announcement);
     const inner = site.announcement_link ? `<a href="${esc(site.announcement_link)}">${txt}</a>` : txt;
     rw = rw.on("header.top", { element(e) { e.after(`<div class="announce" role="note">${inner}</div>`, { html: true }); } });
+  }
+  // หน้าราคาน้ำมัน: ใส่ตารางราคาล่าสุดจากฝั่งเซิร์ฟเวอร์ (Google เห็นตัวเลขจริง)
+  if (/^\/fuel-price(\.html)?$/.test(url.pathname)) {
+    const fuel = await getFuel(ctx.env);
+    rw = rw.on("[data-fuel-table]", { element(e) { e.setInnerContent(fuelTable(fuel), { html: true }); } });
+    if (fuel && fuel.date) {
+      const t = `ราคาน้ำมันวันนี้ ${fuel.date} อัปเดตล่าสุด ทุกชนิด | ขับต่อ`;
+      rw = rw.on("title", { element(e) { e.setInnerContent(t); } })
+             .on("[data-fuel-date]", { element(e) { e.setInnerContent(fuelEsc(fuel.date)); } });
+    }
   }
   if (site.contact_phone) rw = rw.on("[data-site=phone]", { element(e) { e.setInnerContent(site.contact_phone); } });
   if (site.contact_email) rw = rw.on("[data-site=email]", { element(e) { e.setInnerContent(site.contact_email); } });

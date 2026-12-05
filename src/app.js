@@ -578,7 +578,7 @@ function matchF(c,f){
   if(f.prov&&c.prov!==f.prov)return false;if(f.cert&&!c.cert)return false;
   return true;
 }
-const TOOL_HINTS=[[/วิธีใช้|ใช้ยังไง|ใช้งานยังไง|ลงประกาศยังไง|ลงขายยังไง|ติดตั้งแอป/,"help.html","วิธีใช้ขับต่อ"],[/อะไหล่|ล้อแม็ก|แม็ก|ยางรถ|เครื่องเสียง|จอแอนดรอยด์|ชุดแต่ง|สปอยเลอร์|ไฟหน้า|ไฟท้าย|กันชน|โช้ค|ของแต่ง/,"parts/","ดูอะไหล่และของแต่งมือสอง"],[/ภาษี|ต่อทะเบียน|พ\.?ร\.?บ/,"tools/car-tax.html","คำนวณภาษีรถยนต์ประจำปี"],[/โอน|อากร/,"tools/transfer-fee.html","คำนวณค่าโอนรถ"],[/เงินเดือน|ผ่อน|งวด|ดาวน์|ไฟแนนซ์/,"tools/afford.html","เงินเดือนเท่าไหร่ผ่อนรถได้"],[/สัญญา/,"tools/contract.html","สัญญาซื้อขายรถยนต์"],[/ตรวจ|เช็ก|เช็ค|น้ำท่วม|ชน/,"tools/checklist.html","เช็กลิสต์ตรวจรถมือสอง"],[/ราคากลาง|ประเมิน|ควรขาย|ตั้งราคา/,"tools/price-estimate.html","ประเมินราคารถมือสอง"],[/น้ำมัน|ค่าไฟ|ev.*คุ้ม|คุ้ม.*ev/i,"tools/fuel-cost.html","ค่าน้ำมันเทียบรถไฟฟ้า"],[/ขาย|ลงประกาศ/,"#sell","ลงประกาศขายรถฟรี"]];
+const TOOL_HINTS=[[/วิธีใช้|ใช้ยังไง|ใช้งานยังไง|ลงประกาศยังไง|ลงขายยังไง|ติดตั้งแอป/,"help.html","วิธีใช้ขับต่อ"],[/อะไหล่|ล้อแม็ก|แม็ก|ยางรถ|เครื่องเสียง|จอแอนดรอยด์|ชุดแต่ง|สปอยเลอร์|ไฟหน้า|ไฟท้าย|กันชน|โช้ค|ของแต่ง/,"parts/","ดูอะไหล่และของแต่งมือสอง"],[/ภาษี|ต่อทะเบียน|พ\.?ร\.?บ/,"tools/car-tax.html","คำนวณภาษีรถยนต์ประจำปี"],[/โอน|อากร/,"tools/transfer-fee.html","คำนวณค่าโอนรถ"],[/เงินเดือน|ผ่อน|งวด|ดาวน์|ไฟแนนซ์/,"tools/afford.html","เงินเดือนเท่าไหร่ผ่อนรถได้"],[/สัญญา/,"tools/contract.html","สัญญาซื้อขายรถยนต์"],[/ตรวจ|เช็ก|เช็ค|น้ำท่วม|ชน/,"tools/checklist.html","เช็กลิสต์ตรวจรถมือสอง"],[/ราคากลาง|ประเมิน|ควรขาย|ตั้งราคา/,"tools/price-estimate.html","ประเมินราคารถมือสอง"],[/ราคาน้ำมัน|น้ำมันวันนี้|น้ำมันขึ้น|น้ำมันลง|ดีเซลวันนี้|แก๊สโซฮอล์วันนี้/,"fuel-price.html","ราคาน้ำมันวันนี้"],[/น้ำมัน|ค่าไฟ|ev.*คุ้ม|คุ้ม.*ev/i,"tools/fuel-cost.html","ค่าน้ำมันเทียบรถไฟฟ้า"],[/ขาย|ลงประกาศ/,"#sell","ลงประกาศขายรถฟรี"]];
 (function(){
   const box=document.createElement("div");box.className="kt-ai";box.innerHTML=`
 <button type="button" class="kt-ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiPanel"><span aria-hidden="true">✨</span> ถาม AI หารถ</button>
@@ -648,3 +648,12 @@ const TOOL_HINTS=[[/วิธีใช้|ใช้ยังไง|ใช้ง�
 })();
 
 saveFavs();render();cmpBar();initGoogle();loadListings();
+
+/* แถบราคาน้ำมันวันนี้ (หน้าแรก) */
+(function(){const b=document.getElementById("fuelStrip");if(!b)return;
+fetch("api/fuel").then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.items)return;
+const want=[["diesel",o=>/ไฮดีเซล S|B7/i.test(o.name)],["g95",o=>o.group==="g95"&&!/พรีเมียม/.test(o.name)],["g91",o=>o.group==="g91"],["e20",o=>o.group==="e20"]];
+const h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const out=want.map(([,f])=>d.items.find(f)).filter(Boolean).map(o=>{const dd=o.yesterday!=null?Math.round((o.today-o.yesterday)*100)/100:0;
+return '<span class="fs-i">'+h(o.name)+' <b>'+o.today.toFixed(2)+'</b>'+(dd?'<em class="'+(dd>0?"up":"down")+'">'+(dd>0?"▲":"▼")+Math.abs(dd).toFixed(2)+'</em>':"")+'</span>'}).join("");
+if(!out)return;b.innerHTML='<div class="wrap"><a href="fuel-price.html"><span class="fs-h">⛽ ราคาน้ำมันวันนี้</span>'+out+'<span class="fs-more">ดูทุกชนิด →</span></a></div>';b.hidden=false}).catch(()=>{})})();
