@@ -196,7 +196,7 @@ def head(title, desc, path, base, ld=(), og_image="og/site.jpg", noindex=False, 
         f'<meta property="og:title" content="{E(title)}">',
         f'<meta property="og:description" content="{E(desc)}">',
         f'<meta property="og:url" content="{url}">',
-        f'<meta property="og:image" content="{D}/{og_image}">',
+        f'<meta property="og:image" content="{og_image if og_image.startswith("https://") else D + "/" + og_image}">',
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<meta name="theme-color" content="#0b1222">',
@@ -332,6 +332,46 @@ TH_MONTHS = "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.
 def th_date(d): return f"{d.day} {TH_MONTHS[d.month-1]} {d.year + 543}"
 
 
+# ---------- magazine (บทความหมวด "รถใหม่" layout: magazine) ----------
+def unsplash(v, w, h):
+    """front matter image: รหัสรูป Unsplash (เช่น 1555832438-e6ada221ff4d) -> URL ขนาดที่ต้องการ"""
+    v = (v or "").strip()
+    m = re.match(r"^https://images\.unsplash\.com/photo-([\w-]+)", v)
+    pid = m.group(1) if m else (v if re.fullmatch(r"[\w-]+", v) else "")
+    return f"https://images.unsplash.com/photo-{pid}?w={w}&h={h}&fit=crop&q=75&auto=format" if pid else ""
+
+
+def _inline(t):
+    return re.sub(r"^<p>|</p>\s*$", "", markdown.markdown(t).strip())
+
+
+def mag_blocks(md):
+    """:::specs หัวข้อ (บรรทัด "ชื่อ | ค่า")  :::quote  :::verdict (+ ข้อดี / - ข้อสังเกต / → เหมาะกับใคร)  :::used หัวข้อ"""
+    blocks = []
+    def rep(m):
+        kind, title, body = m.group(1), m.group(2).strip(), m.group(3)
+        lines = [l.strip() for l in body.split("\n") if l.strip()]
+        if kind == "specs":
+            rows = "".join(f'<div><dt>{E(l.split("|",1)[0].strip())}</dt><dd>{_inline(l.split("|",1)[1].strip() if "|" in l else "")}</dd></div>' for l in lines)
+            h = f'<div class="mag-specs"><div class="mag-h">{E(title or "สเปกเด่น")}</div><dl>{rows}</dl></div>'
+        elif kind == "verdict":
+            pro = "".join(f"<li>{_inline(l[1:].strip())}</li>" for l in lines if l.startswith("+"))
+            con = "".join(f"<li>{_inline(l[1:].strip())}</li>" for l in lines if l.startswith("-"))
+            rest = "".join(f"<p>{_inline(l)}</p>" for l in lines if not l.startswith(("+", "-")))
+            h = (f'<div class="mag-verdict"><div class="mag-h">{E(title or "สรุปแบบขับต่อ")}</div>{rest}<div class="vcols">'
+                 f'<div class="vpro"><b>👍 จุดเด่น</b><ul>{pro}</ul></div><div class="vcon"><b>👀 ต้องรู้ก่อนซื้อ</b><ul>{con}</ul></div></div></div>')
+        elif kind == "quote":
+            h = f'<blockquote class="mag-quote">{_inline(" ".join(lines))}</blockquote>'
+        elif kind == "used":
+            h = f'<div class="mag-used"><div class="mag-h">{E(title or "🔁 มุมรถมือสอง")}</div>{"".join(f"<p>{_inline(l)}</p>" for l in lines)}</div>'
+        else:
+            return m.group(0)
+        blocks.append(h)
+        return f"\n\nMAGBLOCK{len(blocks)-1}X\n\n"
+    md = re.sub(r"^:::(\w+)[ \t]*(.*)\n([\s\S]*?)\n:::[ \t]*$", rep, md, flags=re.M)
+    return md, lambda html: re.sub(r"<p>MAGBLOCK(\d+)X</p>", lambda m: blocks[int(m.group(1))], html)
+
+
 def load_articles():
     """content/articles/*.md  front matter: title, description, date (YYYY-MM-DD), slug, category, tags.
     บทความที่ date ยังไม่ถึงจะยังไม่ถูกเผยแพร่ (ตั้งเวลาล่วงหน้าได้)"""
@@ -351,21 +391,39 @@ def load_articles():
             print("skip (bad date):", f.name); continue
         if d > TODAY:
             continue
-        body_md = m.group(2)
+        body_md, put_blocks = mag_blocks(m.group(2))
         posts.append({
+            "layout": meta.get("layout", ""), "kicker": meta.get("kicker", ""), "model": meta.get("model", ""),
+            "price": meta.get("price", ""), "image": meta.get("image", ""), "sources": meta.get("sources", ""),
             "title": meta["title"], "description": meta.get("description", ""), "date": d,
             "slug": slugify(meta.get("slug") or f.stem), "category": meta.get("category", "คู่มือรถมือสอง"),
             "tags": [t.strip().lower() for t in meta.get("tags", "").split(",") if t.strip()],
-            "html": markdown.markdown(body_md, extensions=["tables", "sane_lists"]),
+            "html": put_blocks(markdown.markdown(body_md, extensions=["tables", "sane_lists"])),
             "words": len(body_md),
         })
     return sorted(posts, key=lambda p: p["date"], reverse=True)
 
 
 def post_card(p, base):
+    if p.get("layout") == "magazine":
+        img = unsplash(p["image"], 800, 420)
+        img_html = f'<img loading="lazy" src="{E(img)}" alt="" referrerpolicy="no-referrer">' if img else ""
+        price_html = f'<span class="mag-price">{E(p["price"])}</span>' if p["price"] else ""
+        return (f'<article class="post is-mag"><div class="mag-cv">{img_html}<span class="mag-badge">NEW</span>{price_html}</div>'
+                f'<span class="kicker">{E(p["category"])}</span>'
+                f'<h3><a href="{base}articles/{p["slug"]}.html">{E(p["title"])}</a></h3>'
+                f'<p>{E(p["description"])}</p><time datetime="{p["date"].isoformat()}">{th_date(p["date"])}</time></article>')
     return (f'<article class="post"><span class="kicker">{E(p["category"])}</span>'
             f'<h3><a href="{base}articles/{p["slug"]}.html">{E(p["title"])}</a></h3>'
             f'<p>{E(p["description"])}</p><time datetime="{p["date"].isoformat()}">{th_date(p["date"])}</time></article>')
+
+
+def mag_feature(posts, base):
+    mags = [p for p in posts if p.get("layout") == "magazine"][:3]
+    if not mags:
+        return ""
+    return (f'<div class="mag-feature"><div class="mag-feature-h">🔥 รถใหม่ล่าสุด <small>{C["SITE_NAME"]} MAGAZINE</small></div>'
+            f'<div class="posts">{"".join(post_card(p, base) for p in mags)}</div></div>')
 
 
 # ---------- installable app (PWA) ----------
@@ -576,19 +634,42 @@ def build():
         cars = [c for c in CARS if brand_slug(c["brand"]) in tagset or c["body"] in tagset or slugify(c["model"]) in tagset]
         cars = (cars or sorted(CARS, key=lambda c: c["days"]))[:4]
         more = [x for x in POSTS if x["slug"] != p["slug"]][:3]
+        is_mag = p.get("layout") == "magazine"
+        read_min = max(2, round(p["words"] / 900))
+        date_html = f'<time datetime="{p["date"].isoformat()}">{th_date(p["date"])}</time>'
+        if is_mag:
+            hero = unsplash(p["image"], 1400, 600)
+            style = f' style="background-image:url(&quot;{E(hero)}&quot;)"' if hero else ""
+            model_html = f'<div class="mag-model">{E(p["model"])}</div>' if p["model"] else ""
+            price_html = f'<span class="mag-price big">{E(p["price"])}</span>' if p["price"] else ""
+            head_html = (f'<header class="mag-hero"{style}>'
+                         f'<div class="mag-top"><span class="mag-kicker">{E(p["kicker"] or "NEW CAR")}</span><span>{C["SITE_NAME"]} MAGAZINE</span></div>'
+                         f'<div class="mag-bottom">{model_html}'
+                         f'<h1>{E(p["title"])}</h1><p class="mag-deck">{E(p["description"])}</p>'
+                         f'<div class="mag-meta">{price_html}'
+                         f'<span>{date_html} · อ่าน {read_min} นาที</span></div></div></header>'
+                         + ('<p class="mag-credit">ภาพปกเป็นภาพบรรยากาศ ไม่ใช่รถรุ่นในบทความ · ภาพประกอบ: <a href="https://unsplash.com/license" target="_blank" rel="noopener nofollow">Unsplash</a></p>' if hero else ""))
+        else:
+            head_html = (f'<span class="kicker" style="font-size:13px;font-weight:600;color:var(--road)">{E(p["category"])}</span>'
+                         f'<h1>{E(p["title"])}</h1><div class="meta">โดยทีมงาน{C["SITE_NAME"]} · {date_html} · อ่านประมาณ {read_min} นาที</div>')
+        src_items = []
+        for x in filter(None, (y.strip() for y in p.get("sources", "").split(";"))):
+            t, _, u = x.partition("|"); t, u = t.strip(), u.strip()
+            src_items.append(f'<a href="{E(u)}" target="_blank" rel="noopener nofollow">{E(t)}</a>' if u.startswith("https://") else E(t))
+        src_html = f'<div class="mag-src"><b>ที่มาข้อมูล</b> {" · ".join(src_items)}</div>' if src_items else ""
+        og_img = unsplash(p["image"], 1200, 630) if is_mag else ""
         art_ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"],
                   "datePublished": p["date"].isoformat(), "dateModified": p["date"].isoformat(), "inLanguage": "th-TH",
-                  "mainEntityOfPage": url, "image": f"{D}/og/site.jpg",
+                  "mainEntityOfPage": url, "image": og_img or f"{D}/og/site.jpg",
                   "author": {"@type": "Organization", "name": f"ทีมงาน{C['SITE_NAME']}", "url": D + "/about.html"},
                   "publisher": {"@type": "Organization", "name": C["SITE_NAME"], "logo": {"@type": "ImageObject", "url": f"{D}/og/icon-512.png"}}}
         body = f"""<main class="wrap page">
   {bc_html}
   <div class="article-layout">
-  <article class="article">
-    <span class="kicker" style="font-size:13px;font-weight:600;color:var(--road)">{E(p["category"])}</span>
-    <h1>{E(p["title"])}</h1>
-    <div class="meta">โดยทีมงาน{C["SITE_NAME"]} · <time datetime="{p["date"].isoformat()}">{th_date(p["date"])}</time> · อ่านประมาณ {max(2, round(p["words"] / 900))} นาที</div>
+  <article class="article{" mag" if is_mag else ""}">
+    {head_html}
     <div class="prose">{content}</div>
+    {src_html}
     {share_bar(url, p["title"])}
   </article>
   <aside class="article-side">
@@ -598,13 +679,13 @@ def build():
   </aside>
   </div>
 </main>"""
-        page(f"articles/{p['slug']}.html", f"{p['title']} | {C['SITE_NAME']}", p["description"], body, base, ld=[art_ld, bc_ld], og_type="article")
+        page(f"articles/{p['slug']}.html", f"{p['title']} | {C['SITE_NAME']}", p["description"], body, base, ld=[art_ld, bc_ld], og_type="article", og_image=og_img or "og/site.jpg")
     if POSTS:
         bc_html, bc_ld = crumbs([("หน้าแรก", "index.html"), ("บทความ", None)], "../")
         page("articles/index.html", f"บทความรถมือสอง เคล็ดลับซื้อขายและสินเชื่อ | {C['SITE_NAME']}",
              "รวมบทความแนะนำการซื้อรถมือสอง ตรวจสภาพรถ สินเชื่อรถยนต์ และการขายรถให้ได้ราคา อัปเดตทุกสัปดาห์",
              f'<main class="wrap page">{bc_html}<h1>บทความรถมือสอง</h1><p class="lead">เคล็ดลับซื้อขายรถ สินเชื่อ และการดูแลรถ อัปเดตทุกจันทร์ พุธ ศุกร์</p>'
-             f'<div class="posts">{"".join(post_card(p, "../") for p in POSTS)}</div></main>',
+             f'{mag_feature(POSTS, "../")}<div class="posts">{"".join(post_card(p, "../") for p in POSTS)}</div></main>',
              "../", ld=[bc_ld])
 
     # ---- free tools ----
