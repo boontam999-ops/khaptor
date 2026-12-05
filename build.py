@@ -409,13 +409,30 @@ def post_card(p, base):
         img = unsplash(p["image"], 800, 420)
         img_html = f'<img loading="lazy" src="{E(img)}" alt="" referrerpolicy="no-referrer">' if img else ""
         price_html = f'<span class="mag-price">{E(p["price"])}</span>' if p["price"] else ""
-        return (f'<article class="post is-mag"><div class="mag-cv">{img_html}<span class="mag-badge">NEW</span>{price_html}</div>'
+        return (f'<article class="post is-mag" data-cat="{E(p["category"])}"><div class="mag-cv">{img_html}<span class="mag-badge">NEW</span>{price_html}</div>'
                 f'<span class="kicker">{E(p["category"])}</span>'
                 f'<h3><a href="{base}articles/{p["slug"]}.html">{E(p["title"])}</a></h3>'
                 f'<p>{E(p["description"])}</p><time datetime="{p["date"].isoformat()}">{th_date(p["date"])}</time></article>')
-    return (f'<article class="post"><span class="kicker">{E(p["category"])}</span>'
+    return (f'<article class="post" data-cat="{E(p["category"])}"><span class="kicker">{E(p["category"])}</span>'
             f'<h3><a href="{base}articles/{p["slug"]}.html">{E(p["title"])}</a></h3>'
             f'<p>{E(p["description"])}</p><time datetime="{p["date"].isoformat()}">{th_date(p["date"])}</time></article>')
+
+
+def art_filters(posts):
+    cats = []
+    for c in ["รถใหม่"] + [p["category"] for p in posts]:
+        if c not in cats and any(p["category"] == c for p in posts):
+            cats.append(c)
+    btns = '<button type="button" class="chip on" data-f="">ทั้งหมด</button>' + "".join(f'<button type="button" class="chip" data-f="{E(c)}">{E(c)}</button>' for c in cats)
+    return f'<div class="art-filters" role="group" aria-label="หมวดบทความ">{btns}</div>'
+
+
+ART_FILTER_JS = """<script>(function(){var bs=document.querySelectorAll('.art-filters .chip'),g=document.getElementById('artGrid'),ft=document.querySelector('.mag-feature'),em=document.getElementById('artEmpty');
+function go(f){bs.forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});var n=0;
+g.querySelectorAll('.post').forEach(function(a){var show=f?a.dataset.cat===f:!a.dataset.feat;a.hidden=!show;if(show)n++});
+if(ft)ft.hidden=!!f;em.hidden=n>0||(!f&&ft);try{history.replaceState(null,'',f?'#'+encodeURIComponent(f):location.pathname)}catch(e){}}
+bs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.f)})});
+var h=decodeURIComponent(location.hash.slice(1));go([].some.call(bs,function(b){return b.dataset.f===h})?h:'')})();</script>"""
 
 
 def mag_feature(posts, base):
@@ -681,11 +698,13 @@ def build():
 </main>"""
         page(f"articles/{p['slug']}.html", f"{p['title']} | {C['SITE_NAME']}", p["description"], body, base, ld=[art_ld, bc_ld], og_type="article", og_image=og_img or "og/site.jpg")
     if POSTS:
+        feat = [p for p in POSTS if p.get("layout") == "magazine"][:3]
         bc_html, bc_ld = crumbs([("หน้าแรก", "index.html"), ("บทความ", None)], "../")
         page("articles/index.html", f"บทความรถมือสอง เคล็ดลับซื้อขายและสินเชื่อ | {C['SITE_NAME']}",
              "รวมบทความแนะนำการซื้อรถมือสอง ตรวจสภาพรถ สินเชื่อรถยนต์ และการขายรถให้ได้ราคา อัปเดตทุกสัปดาห์",
              f'<main class="wrap page">{bc_html}<h1>บทความรถมือสอง</h1><p class="lead">เคล็ดลับซื้อขายรถ สินเชื่อ และการดูแลรถ อัปเดตทุกจันทร์ พุธ ศุกร์</p>'
-             f'{mag_feature(POSTS, "../")}<div class="posts">{"".join(post_card(p, "../") for p in POSTS)}</div></main>',
+             f'{art_filters(POSTS)}{mag_feature(POSTS, "../")}<div class="posts" id="artGrid">{"".join(post_card(p, "../").replace("<article class=", "<article data-feat=1 class=", 1) if p in feat else post_card(p, "../") for p in POSTS)}</div>'
+             f'<p id="artEmpty" class="lead" hidden>ยังไม่มีบทความในหมวดนี้</p>{ART_FILTER_JS}</main>',
              "../", ld=[bc_ld])
 
     # ---- free tools ----

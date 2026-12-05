@@ -852,3 +852,7 @@ fieldset.plain legend{font-weight:700;padding-right:8px}
 @media(prefers-color-scheme:dark){.mag-used{background:#2a1a0e;border-color:#7c2d12;color:#fde7d3}}
 :root[data-theme="dark"] .mag-used{background:#2a1a0e;border-color:#7c2d12;color:#fde7d3}
 @media(max-width:620px){.mag-verdict .vcols{grid-template-columns:1fr}.mag-top span:last-child{display:none}.mag-hero{border-radius:12px}}
+.art-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.art-filters .chip{font:600 14px var(--display);padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.art-filters .chip.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.post[hidden],.mag-feature[hidden]{display:none}
