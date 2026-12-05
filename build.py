@@ -418,6 +418,38 @@ def post_card(p, base):
             f'<p>{E(p["description"])}</p><time datetime="{p["date"].isoformat()}">{th_date(p["date"])}</time></article>')
 
 
+NEWCAR_DAYS = 180  # แสดงกล่อง "รุ่นใหม่เปิดตัวแล้ว" เฉพาะบทความรถใหม่ที่อายุไม่เกินกี่วัน
+
+
+def recent_mags(posts):
+    return [p for p in posts if p.get("layout") == "magazine" and (TODAY - p["date"]).days <= NEWCAR_DAYS]
+
+
+def newcar_match(posts, brand, model):
+    """หาบทความรถใหม่ที่ตรงรุ่นก่อน ถ้าไม่มีค่อยตรงยี่ห้อ -> (post, ตรงรุ่นไหม)"""
+    mags = recent_mags(posts)
+    for p in mags:
+        if slugify(model) and slugify(model) in p["tags"]:
+            return p, True
+    for p in mags:
+        if brand_slug(brand) in p["tags"]:
+            return p, False
+    return None, False
+
+
+def newcar_box(posts, brand, model, base):
+    p, exact = newcar_match(posts, brand, model)
+    if not p:
+        return ""
+    head = f"{E(brand)} {E(model)} รุ่นใหม่เปิดตัวแล้ว" if exact else f"รถใหม่จาก {E(brand)} เปิดตัวแล้ว"
+    img = unsplash(p["image"], 400, 240)
+    img_tag = f'<img src="{E(img)}" alt="" loading="lazy">' if img else ""
+    return (f'<a class="newcar-box" href="{base}articles/{p["slug"]}.html">'
+            f'{img_tag}'
+            f'<div><span class="mag-badge">NEW</span><b>{head}</b><span>{E(p["title"])}</span>'
+            f'<small>เทียบราคารถใหม่กับรถมือสองคันนี้ก่อนตัดสินใจ →</small></div></a>')
+
+
 def art_filters(posts):
     cats = []
     for c in ["รถใหม่"] + [p["category"] for p in posts]:
@@ -532,9 +564,13 @@ def build():
   </div>
 </section>'''
     latest = (f'<section class="band" id="articles"><div class="wrap"><h2>บทความล่าสุด</h2><p class="lead">เคล็ดลับซื้อขายรถมือสอง สินเชื่อ และการดูแลรถ</p>'
-              f'<div class="posts">{"".join(post_card(p, "") for p in POSTS[:4])}</div>'
+              f'<div class="posts">{"".join(post_card(p, "") for p in [x for x in POSTS if x.get("layout") != "magazine"][:4])}</div>'
               f'<p style="margin-top:14px"><a class="btn btn-line" href="articles/index.html">ดูบทความทั้งหมด</a></p></div></section>') if POSTS else ""
-    body = body.replace('<section class="band" id="sell">', links + "\n" + latest + "\n" + guide + '\n<section class="band" id="sell">')
+    mags_home = mag_feature(POSTS, "")
+    if mags_home:
+        mags_home = (f'<section class="band" id="newcars"><div class="wrap">{mags_home}'
+                     f'<p style="margin-top:-8px"><a class="btn btn-line" href="articles/index.html#%E0%B8%A3%E0%B8%96%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88">ดูรถใหม่ทั้งหมด</a></p></div></section>')
+    body = body.replace('<section class="band" id="sell">', links + "\n" + mags_home + "\n" + latest + "\n" + guide + '\n<section class="band" id="sell">')
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": C["SITE_NAME"], "url": D + "/", "inLanguage": "th-TH"}
@@ -600,6 +636,7 @@ def build():
     </div>
     <aside>{ad("article")}</aside>
   </div>
+  {newcar_box(POSTS, c["brand"], c["model"], base)}
   <a class="parts-link" href="{base}parts/?brand={urllib.parse.quote(c["brand"])}&amp;model={urllib.parse.quote(c["model"])}"><b>อะไหล่และของแต่งสำหรับ {E(c["brand"])} {E(c["model"])}</b><span>ล้อแม็ก เครื่องเสียง ชุดแต่ง และอะไหล่มือสอง →</span></a>
   <section class="related">
     <h2>รถที่คล้ายกัน</h2>
@@ -637,6 +674,10 @@ def build():
                      cars, f"รถมือสอง{p} เต็นท์รถและรถบ้าน {len(cars)} คัน | {C['SITE_NAME']}",
                      f"รวมรถมือสองขายใน{p} {len(cars)} คัน ราคาเริ่มต้น {fmt(min(c['price'] for c in cars))} บาท ทั้งเก๋ง กระบะ และ SUV",
                      f"รถมือสอง{p}")
+
+    (DIST / "assets/new-cars.json").write_text(json.dumps([
+        {"slug": p["slug"], "title": p["title"], "tags": p["tags"], "img": unsplash(p["image"], 400, 240)} for p in recent_mags(POSTS)
+    ], ensure_ascii=False), encoding="utf-8")
 
     # ---- articles ----
     for p in POSTS:

@@ -856,3 +856,16 @@ fieldset.plain legend{font-weight:700;padding-right:8px}
 .art-filters .chip{font:600 14px var(--display);padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .art-filters .chip.on{background:var(--amber);border-color:var(--amber);color:#fff}
 .post[hidden],.mag-feature[hidden]{display:none}
+.newcar-box{display:flex;gap:14px;align-items:stretch;margin:18px 0 10px;background:#0f1729;color:#fff;border-radius:14px;overflow:hidden;text-decoration:none;border:1px solid #263247}
+.newcar-box img{width:180px;object-fit:cover;flex:none}
+.newcar-box>div{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 16px 14px 0}
+.newcar-box>div:first-child{padding-left:16px}
+.newcar-box .mag-badge{position:static;align-self:flex-start;margin-bottom:4px}
+.newcar-box b{font:700 17px var(--display)}
+.newcar-box span:not(.mag-badge){color:#cbd5e1;font-size:14px}
+.newcar-box small{color:#facc15;font-weight:600;margin-top:auto}
+.newcar-box:hover{border-color:var(--amber)}
+@media(max-width:560px){.newcar-box img{width:110px}}
+.mag-feature .posts{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.mag-feature .posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mag-feature .posts{grid-template-columns:1fr}}

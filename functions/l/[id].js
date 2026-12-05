@@ -90,6 +90,15 @@ export async function onRequestGet({ request, env, params }) {
     </div>
     <aside><div class="ad-slot ad-article" data-ad="article"></div></aside>
   </div>
+  <div id="newcarBox" data-brand="${esc(l.brand)}" data-model="${esc(l.model)}"></div>
+  <script>(function(){var b=document.getElementById('newcarBox');if(!b)return;
+var sl=function(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')},br=sl(b.dataset.brand),mo=sl(b.dataset.model);
+var h=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+fetch('../assets/new-cars.json').then(function(r){return r.ok?r.json():[]}).then(function(a){
+var p=null,ex=false;a.some(function(x){if(mo&&x.tags.indexOf(mo)>-1){p=x;ex=true;return true}});
+if(!p)a.some(function(x){if(br&&x.tags.indexOf(br)>-1){p=x;return true}});if(!p)return;
+var hd=ex?h(b.dataset.brand+' '+b.dataset.model)+' รุ่นใหม่เปิดตัวแล้ว':'รถใหม่จาก '+h(b.dataset.brand)+' เปิดตัวแล้ว';
+b.outerHTML='<a class="newcar-box" href="../articles/'+encodeURIComponent(p.slug)+'.html">'+(p.img?'<img src="'+h(p.img)+'" alt="" loading="lazy">':'')+'<div><span class="mag-badge">NEW</span><b>'+hd+'</b><span>'+h(p.title)+'</span><small>เทียบราคารถใหม่กับรถมือสองคันนี้ก่อนตัดสินใจ →</small></div></a>'}).catch(function(){})})();</script>
   <a class="parts-link" href="../parts/?brand=${encodeURIComponent(l.brand)}&amp;model=${encodeURIComponent(l.model)}"><b>อะไหล่และของแต่งสำหรับ ${esc(l.brand)} ${esc(l.model)}</b><span>ล้อแม็ก เครื่องเสียง ชุดแต่ง และอะไหล่มือสอง →</span></a>
   <section class="related"><a class="btn btn-line" href="../index.html#buy">ดูรถมือสองทั้งหมด</a></section>
 </main>
