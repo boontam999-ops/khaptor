@@ -974,7 +974,6 @@ footer .sister a small{display:block;opacity:.7;font-size:12.5px}
 /* =========================================================
    ปรับโฉม ธ.ค. 69: เรียบ ทันสมัย ไม่รก
    ========================================================= */
-.wrap{max-width:1240px}
 h2{letter-spacing:-.01em}
 .band h2,.newsbox h2,#buy h2{font-size:clamp(20px,2vw,24px)}
 .band .lead{font-size:14.5px}
@@ -1035,3 +1034,34 @@ h2{letter-spacing:-.01em}
 #browse .linklist span{display:none}
 #browse .linkcols{gap:20px}
 #browse h3{font-size:14px;color:var(--muted);margin:0 0 8px}
+
+/* ---------- จัดกลาง จัดทรง จัดสี (ธ.ค. 69) ---------- */
+:root{--maxw:1240px;--gut:clamp(16px,3vw,40px)}
+.wrap{max-width:var(--maxw);margin-left:auto;margin-right:auto;padding-left:var(--gut);padding-right:var(--gut)}
+/* ส่วนบน: กว้างเท่าเนื้อหา อยู่กลาง สีกรมท่าเรียบ มีแสงส้มบาง ๆ มุมเดียว */
+.hero{width:calc(min(var(--maxw),100vw) - 2*var(--gut));margin:14px auto 0;border-radius:20px;
+  background:radial-gradient(700px 300px at 100% 0%,rgba(255,90,54,.22),transparent 65%),linear-gradient(135deg,#16213a 0%,#0f1729 55%,#0b1222 100%)}
+.hero .wrap{max-width:none;padding-left:clamp(16px,3vw,36px);padding-right:clamp(16px,3vw,36px)}
+.hero h1{letter-spacing:-.01em}
+.ask-eg button{border-color:rgba(255,255,255,.18)}
+/* แถบราคาน้ำมัน: ทรงเดียวกับส่วนบน ต่อใต้ส่วนบน */
+.fuel-strip{width:calc(min(var(--maxw),100vw) - 2*var(--gut));margin:8px auto 0;border-radius:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.fuel-strip .wrap{max-width:none;padding-left:18px;padding-right:18px}
+.fuel-strip a{padding:10px 0}
+.fuel-strip .fs-h{color:var(--amber)}
+.fuel-strip .fs-i{color:var(--muted)}
+.fuel-strip .fs-i b{color:var(--ink)}
+.fuel-strip .fs-more{color:var(--amber)}
+.fuel-strip em.up{color:#dc2626}.fuel-strip em.down{color:#16a34a}
+/* ชิปยี่ห้อ: แถวเดียว เลื่อนได้ ไม่ขึ้นสองบรรทัด */
+.brandrow .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:16px;padding-bottom:6px}
+.brandrow .wrap::-webkit-scrollbar{display:none}
+.brandrow .wrap>*{flex:none}
+.chip.on,.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* โทนสีหัวข้อ: กรมท่า + เส้นส้มสั้น */
+.nw-head{border-bottom:1px solid var(--line);position:relative}
+.nw-head::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:3px;background:var(--amber);border-radius:2px}
+@media(max-width:640px){.hero{margin-top:8px;border-radius:16px}.fuel-strip{border-radius:12px}.fuel-strip .wrap{padding-left:12px;padding-right:12px}}
+@media(prefers-color-scheme:dark){.fuel-strip{background:var(--surface)}}
+:root[data-theme="dark"] .fuel-strip{background:var(--surface)}
+.brandrow .wrap{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 60px),transparent);padding-right:60px}
