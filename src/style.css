@@ -1039,13 +1039,13 @@ h2{letter-spacing:-.01em}
 :root{--maxw:1240px;--gut:clamp(16px,3vw,40px)}
 .wrap{max-width:var(--maxw);margin-left:auto;margin-right:auto;padding-left:var(--gut);padding-right:var(--gut)}
 /* ส่วนบน: กว้างเท่าเนื้อหา อยู่กลาง สีกรมท่าเรียบ มีแสงส้มบาง ๆ มุมเดียว */
-.hero{width:calc(min(var(--maxw),100vw) - 2*var(--gut));margin:14px auto 0;border-radius:20px;
+.hero{width:calc(min(var(--maxw),100%) - 2*var(--gut));margin:14px auto 0;border-radius:20px;
   background:radial-gradient(700px 300px at 100% 0%,rgba(255,90,54,.22),transparent 65%),linear-gradient(135deg,#16213a 0%,#0f1729 55%,#0b1222 100%)}
 .hero .wrap{max-width:none;padding-left:clamp(16px,3vw,36px);padding-right:clamp(16px,3vw,36px)}
 .hero h1{letter-spacing:-.01em}
 .ask-eg button{border-color:rgba(255,255,255,.18)}
 /* แถบราคาน้ำมัน: ทรงเดียวกับส่วนบน ต่อใต้ส่วนบน */
-.fuel-strip{width:calc(min(var(--maxw),100vw) - 2*var(--gut));margin:8px auto 0;border-radius:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.fuel-strip{width:calc(min(var(--maxw),100%) - 2*var(--gut));margin:8px auto 0;border-radius:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
 .fuel-strip .wrap{max-width:none;padding-left:18px;padding-right:18px}
 .fuel-strip a{padding:10px 0}
 .fuel-strip .fs-h{color:var(--amber)}
