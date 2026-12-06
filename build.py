@@ -576,7 +576,7 @@ def build():
         price = f'<span class="mag-price">{E(lead["price"])}</span>' if lead["price"] else ""
         def side_item(x):
             t = unsplash(x["image"], 240, 160) if x.get("layout") == "magazine" else ""
-            th = (f'<img src="{E(t)}" alt="" loading="lazy" referrerpolicy="no-referrer">' if t
+            th = (f'<img src="{E(t)}" alt="" referrerpolicy="no-referrer">' if t
                   else f'<span class="nw-ph">{E(x["category"])}</span>')
             tag = '<span class="nw-new">รถใหม่</span>' if x.get("layout") == "magazine" else f'<span class="nw-cat">{E(x["category"])}</span>'
             return (f'<a class="nw-item" href="articles/{x["slug"]}.html">{th}<div>{tag}<b>{E(x["title"])}</b>'
