@@ -169,7 +169,7 @@ function render(){
   list.sort(sortFn);
   const title=state.onlyFav?"รถที่ถูกใจ":[state.brand||"รถมือสอง",state.model].filter(Boolean).join(" ")+(state.prov?" ใน"+state.prov:"");
   $("resultTitle").innerHTML=`${title}<small>${list.length} คัน</small>`;
-  $("grid").innerHTML=list.length?list.map((c,i)=>card(c)+(i===5&&list.length>8?'<div class="ad-slot ad-infeed" data-ad="infeed"></div>':"")).join(""):(CARS.length?`<div class="empty">ไม่พบรถที่ตรงกับเงื่อนไข ลองขยายช่วงราคาหรือเอาตัวกรองบางอันออก</div>`:`<div class="empty">ยังไม่มีประกาศขายรถ <a href="#sell">ลงประกาศคันแรกฟรี</a></div>`);
+  $("grid").innerHTML=list.length?list.map((c,i)=>card(c)+(i===5&&list.length>8?'<div class="ad-slot ad-infeed" data-ad="infeed"></div>':"")).join(""):(CARS.length?`<div class="empty">ไม่พบรถที่ตรงกับเงื่อนไข ลองขยายช่วงราคาหรือเอาตัวกรองบางอันออก<br><small>หามอเตอร์ไซค์อยู่? ดูที่ <a href="https://nakbids.com/browse" rel="noopener">นักบิด</a> · รถบรรทุก เครื่องจักร รถไถ ดูที่ <a href="https://kairoj.com/" rel="noopener">KaiRoj</a> (เว็บในเครือ)</small></div>`:`<div class="empty">ยังไม่มีประกาศขายรถ <a href="#sell">ลงประกาศคันแรกฟรี</a></div>`);
   // facet counts
   document.querySelectorAll("[data-count]").forEach(el=>{const [k,v]=el.dataset.count.split(":");el.textContent=CARS.filter(c=>matches(c,k)&&c[k]===v).length});
   // active chips
@@ -578,6 +578,8 @@ function matchF(c,f){
   if(f.prov&&c.prov!==f.prov)return false;if(f.cert&&!c.cert)return false;
   return true;
 }
+/* เว็บในเครือ: คำถามเรื่องมอเตอร์ไซค์ / รถบรรทุก / เครื่องจักร ส่งไปเว็บที่ตรงกว่า */
+const SISTER_HINTS=[[/มอเตอร์ไซค์|มอไซ|จักรยานยนต์|บิ๊กไบค์|บิ๊กไบก์|สกู๊ตเตอร์|เวสป้า|vespa|pcx|wave|เวฟ|xmax|nmax|ฟีโน่|scoopy|สกู๊ปปี้/i,"มอเตอร์ไซค์มือสอง","นักบิด","https://nakbids.com/browse","ดูมอเตอร์ไซค์มือสองที่นักบิด"],[/รถบรรทุก|หกล้อ|6\s?ล้อ|สิบล้อ|10\s?ล้อ|หัวลาก|หางพ่วง|รถดั๊ม|ดั้มพ์/,"รถบรรทุกและหัวลาก","KaiRoj","https://kairoj.com/?cat=truck","ดูรถบรรทุกมือสองที่ KaiRoj"],[/รถไถ|แทรกเตอร์|รถเกี่ยว|รถการเกษตร/,"รถไถและรถการเกษตร","KaiRoj","https://kairoj.com/?cat=agri","ดูรถไถมือสองที่ KaiRoj"],[/แบคโฮ|แม็คโคร|แมคโคร|รถขุด|รถตัก|เครื่องจักร|รถเครน|โฟล์คลิฟท์|รถยก/,"เครื่องจักรกลหนัก","KaiRoj","https://kairoj.com/?cat=machine","ดูเครื่องจักรมือสองที่ KaiRoj"]];
 const TOOL_HINTS=[[/วิธีใช้|ใช้ยังไง|ใช้งานยังไง|ลงประกาศยังไง|ลงขายยังไง|ติดตั้งแอป/,"help.html","วิธีใช้ขับต่อ"],[/อะไหล่|ล้อแม็ก|แม็ก|ยางรถ|เครื่องเสียง|จอแอนดรอยด์|ชุดแต่ง|สปอยเลอร์|ไฟหน้า|ไฟท้าย|กันชน|โช้ค|ของแต่ง/,"parts/","ดูอะไหล่และของแต่งมือสอง"],[/ภาษี|ต่อทะเบียน|พ\.?ร\.?บ/,"tools/car-tax.html","คำนวณภาษีรถยนต์ประจำปี"],[/โอน|อากร/,"tools/transfer-fee.html","คำนวณค่าโอนรถ"],[/เงินเดือน|ผ่อน|งวด|ดาวน์|ไฟแนนซ์/,"tools/afford.html","เงินเดือนเท่าไหร่ผ่อนรถได้"],[/สัญญา/,"tools/contract.html","สัญญาซื้อขายรถยนต์"],[/ตรวจ|เช็ก|เช็ค|น้ำท่วม|ชน/,"tools/checklist.html","เช็กลิสต์ตรวจรถมือสอง"],[/ราคากลาง|ประเมิน|ควรขาย|ตั้งราคา/,"tools/price-estimate.html","ประเมินราคารถมือสอง"],[/ราคาน้ำมัน|น้ำมันวันนี้|น้ำมันขึ้น|น้ำมันลง|ดีเซลวันนี้|แก๊สโซฮอล์วันนี้/,"fuel-price.html","ราคาน้ำมันวันนี้"],[/น้ำมัน|ค่าไฟ|ev.*คุ้ม|คุ้ม.*ev/i,"tools/fuel-cost.html","ค่าน้ำมันเทียบรถไฟฟ้า"],[/ขาย|ลงประกาศ/,"#sell","ลงประกาศขายรถฟรี"]];
 (function(){
   const box=document.createElement("div");box.className="kt-ai";box.innerHTML=`
@@ -603,6 +605,8 @@ const TOOL_HINTS=[[/วิธีใช้|ใช้ยังไง|ใช้ง�
   $("aiForm").onsubmit=e=>{e.preventDefault();const q=$("aiQ").value.trim();if(q.length<2)return;$("aiQ").value="";ask(q)};
   async function ask(q){
     add(esc(q),"me");const wait=add('<span class="kt-dots"><i></i><i></i><i></i></span>',"bot");
+    const sis=SISTER_HINTS.find(([r])=>r.test(q));
+    if(sis){wait.remove();add(`ขับต่อเป็นตลาดรถยนต์ครับ ${sis[1]}ดูได้ที่${sis[2]} เว็บในเครือเดียวกับเรา <a class="kt-link" href="${sis[3]}" rel="noopener">${sis[4]} →</a>`,"bot");track("ai_search",{via:"sister",search_term:q.slice(0,100),surface:"chat"});return}
     const tool=TOOL_HINTS.find(([r])=>r.test(q));
     if(tool&&tool[1]==="parts/"){wait.remove();add(`หาอะไหล่และของแต่งได้ในหมวดอะไหล่ครับ <a class="kt-link" href="${BASE}parts/?q=${encodeURIComponent(q.replace(/อยากได้|หา|ขาย|ซื้อ|มือสอง/g," ").replace(/\s+/g," ").trim().slice(0,60))}">ดูอะไหล่ที่ตรงกับ "${esc(q.slice(0,40))}" →</a>`,"bot");track("ai_search",{via:"parts",search_term:q.slice(0,100),surface:"chat"});return}
     if(tool&&!hasAny(ruleParse(q))){wait.remove();add(`เรื่องนี้ใช้เครื่องมือฟรีของเราได้เลยครับ <a class="kt-link" href="${BASE}${tool[1]}">${tool[2]} →</a>`,"bot");track("ai_search",{via:"tool",search_term:q.slice(0,100),surface:"chat"});return}

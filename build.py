@@ -264,8 +264,12 @@ def footer(base):
       <div data-demo><h4>ตามจังหวัด</h4><ul>{prov_links}</ul></div>
       <div><h4>ติดต่อ</h4><ul><li data-site="phone">{E(C["CONTACT_PHONE"])}</li><li data-site="email">{E(C["CONTACT_EMAIL"])}</li></ul></div>
     </div>
+    <nav class="sister" aria-label="เว็บในเครือ"><h4>เว็บในเครือ{C["SITE_NAME"]}</h4>
+      <a href="https://nakbids.com/" rel="noopener"><b>นักบิด</b><small>ตลาดมอเตอร์ไซค์มือสอง</small></a>
+      <a href="https://kairoj.com/" rel="noopener"><b>KaiRoj</b><small>ตลาดรถบรรทุก เครื่องจักร รถไถ มือสอง</small></a>
+    </nav>
     <nav class="partner-links" id="kt-links" aria-label="เว็บไซต์พันธมิตร" hidden></nav>
-    <div class="copy">© {TODAY.year} {C["SITE_NAME"]} · ข้อมูลรถในเว็บตัวอย่างนี้เป็นข้อมูลสมมติ</div>
+    <div class="copy">© {TODAY.year} {C["SITE_NAME"]} ตลาดรถยนต์มือสอง เครือเดียวกับนักบิดและ KaiRoj<span data-demo> · รถที่มีป้าย "ตัวอย่าง" เป็นประกาศสาธิต ไม่ใช่รถที่ขายจริง</span></div>
   </div>
 </footer>'''
 
