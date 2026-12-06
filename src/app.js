@@ -661,3 +661,7 @@ const h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"
 const out=want.map(([,f])=>d.items.find(f)).filter(Boolean).map(o=>{const dd=o.yesterday!=null?Math.round((o.today-o.yesterday)*100)/100:0;
 return '<span class="fs-i">'+h(o.name)+' <b>'+o.today.toFixed(2)+'</b>'+(dd?'<em class="'+(dd>0?"up":"down")+'">'+(dd>0?"▲":"▼")+Math.abs(dd).toFixed(2)+'</em>':"")+'</span>'}).join("");
 if(!out)return;b.innerHTML='<div class="wrap"><a href="fuel-price.html"><span class="fs-h">⛽ ราคาน้ำมันวันนี้</span>'+out+'<span class="fs-more">ดูทุกชนิด →</span></a></div>';b.hidden=false}).catch(()=>{})})();
+
+/* มือถือ: ซ่อนรุ่น/ปี/จังหวัด ไว้หลังปุ่ม "ตัวกรองเพิ่ม" */
+(function(){const b=document.getElementById("sbMore"),f=document.getElementById("searchForm");if(!b||!f)return;
+b.addEventListener("click",()=>{const o=f.classList.toggle("sb-open");b.setAttribute("aria-expanded",o);b.textContent=o?"ซ่อนตัวกรอง ▴":"ตัวกรองเพิ่ม ▾"})})();

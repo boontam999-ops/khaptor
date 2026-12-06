@@ -21,23 +21,24 @@
 <div class="hero" id="top">
   <div class="wrap">
     <h1>หารถมือสองคันถัดไปของคุณ</h1>
-    <p>รถจากเต็นท์และเจ้าของขายเองทั่วประเทศ เทียบราคา ดูสเปก และคำนวณค่างวดได้ในที่เดียว</p>
+    <p>รถจากเต็นท์และเจ้าของขายเองทั่วประเทศ ลงขายฟรี</p>
     <form class="askbox" id="askForm" role="search">
       <label for="askQ" class="sr-only">พิมพ์รถที่อยากได้</label>
       <svg class="ask-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg>
-      <input id="askQ" type="search" maxlength="160" autocomplete="off" placeholder="พิมพ์รถที่อยากได้ เช่น รถครอบครัว 7 ที่นั่ง งบไม่เกิน 6 แสน ประหยัดน้ำมัน">
-      <span class="ai-badge" aria-hidden="true">AI</span><button class="btn btn-amber" id="askBtn" type="submit">ค้นหาด้วย AI</button>
+      <input id="askQ" type="search" maxlength="160" autocomplete="off" placeholder="พิมพ์รถที่อยากได้ เช่น รถครอบครัว 7 ที่นั่ง งบ 6 แสน">
+      <button class="btn btn-amber" id="askBtn" type="submit">ค้นหาด้วย AI</button>
     </form>
-    <div class="ask-eg"><b class="ask-lead">✦ ค้นหาด้วย AI พิมพ์แบบพูดได้เลย</b> ลองพิมพ์: <button type="button" data-ask="กระบะดีเซล ไม่เกิน 6 แสน">กระบะดีเซล ไม่เกิน 6 แสน</button><button type="button" data-ask="รถเล็กประหยัดน้ำมัน ขับในเมือง งบ 4 แสน">รถเล็กขับในเมือง งบ 4 แสน</button><button type="button" data-ask="SUV ไฮบริด ปี 2020 ขึ้นไป">SUV ไฮบริด ปี 2020 ขึ้นไป</button></div>
+    <div class="ask-eg"><span class="ask-try">ลอง:</span><button type="button" data-ask="กระบะดีเซล ไม่เกิน 6 แสน">กระบะดีเซล ไม่เกิน 6 แสน</button><button type="button" data-ask="รถเล็กประหยัดน้ำมัน ขับในเมือง งบ 4 แสน">รถเล็กขับในเมือง งบ 4 แสน</button><button type="button" data-ask="SUV ไฮบริด ปี 2020 ขึ้นไป">SUV ไฮบริด ปี 2020 ขึ้นไป</button></div>
     <div class="ask-out" id="askOut" hidden aria-live="polite"></div>
     <form class="searchbox" id="searchForm">
       <div class="field"><label for="sBrand">ยี่ห้อ</label><select id="sBrand"><option value="">ทุกยี่ห้อ</option></select></div>
-      <div class="field"><label for="sModel">รุ่น</label><select id="sModel"><option value="">ทุกรุ่น</option></select></div>
+      <div class="field sb-x"><label for="sModel">รุ่น</label><select id="sModel"><option value="">ทุกรุ่น</option></select></div>
       <div class="field"><label for="sMaxPrice">ราคาไม่เกิน</label><select id="sMaxPrice">
-        <option value="">ไม่จำกัด</option><option value="300000">300,000 บาท</option><option value="500000">500,000 บาท</option><option value="800000">800,000 บาท</option><option value="1200000">1,200,000 บาท</option><option value="2000000">2,000,000 บาท</option>
+        <option value="">ทุกราคา</option><option value="300000">ไม่เกิน 300,000</option><option value="500000">ไม่เกิน 500,000</option><option value="800000">ไม่เกิน 800,000</option><option value="1200000">ไม่เกิน 1,200,000</option><option value="2000000">ไม่เกิน 2,000,000</option>
       </select></div>
-      <div class="field"><label for="sYear">ปีตั้งแต่</label><select id="sYear"><option value="">ทุกปี</option></select></div>
-      <div class="field"><label for="sProv">จังหวัด</label><select id="sProv"><option value="">ทุกจังหวัด</option></select></div>
+      <div class="field sb-x"><label for="sYear">ปีตั้งแต่</label><select id="sYear"><option value="">ทุกปี</option></select></div>
+      <div class="field sb-x"><label for="sProv">จังหวัด</label><select id="sProv"><option value="">ทุกจังหวัด</option></select></div>
+      <button type="button" class="sb-more" id="sbMore" aria-expanded="false">ตัวกรองเพิ่ม ▾</button>
       <button class="btn btn-amber" type="submit">ค้นหารถ</button>
     </form>
   </div>
