@@ -239,7 +239,7 @@ def header(base, is_index=False):
            else f'<a class="btn btn-ghost" href="{base}index.html#buy">ดูรถทั้งหมด</a>')
     return f'''<header class="top">
   <div class="wrap">
-    <a class="logo" href="{base}index.html" aria-label="{C["SITE_NAME"]} หน้าแรก">{LOGO}<span>{C["SITE_NAME"]}<small>ตลาดรถมือสองทั่วไทย</small></span></a>
+    <a class="logo" href="{base}index.html" aria-label="{C["SITE_NAME"]} หน้าแรก">{LOGO}<span>{C["SITE_NAME"]}<small class="logo-domain">khaptor.com</small></span></a>
     <nav class="main" aria-label="เมนูหลัก">
       <a href="{home}#buy">ซื้อรถ</a><a href="{home}#sell">ขายรถ</a><a href="{home}#dealers">ดีลเลอร์</a><a href="{base}parts/">อะไหล่</a><a href="{base}tools/index.html">เครื่องมือฟรี</a><a href="{base}articles/index.html">บทความ</a><a href="{base}help.html">วิธีใช้</a>
     </nav>
