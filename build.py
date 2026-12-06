@@ -563,14 +563,37 @@ def build():
    </div>
   </div>
 </section>'''
-    latest = (f'<section class="band" id="articles"><div class="wrap"><h2>บทความล่าสุด</h2><p class="lead">เคล็ดลับซื้อขายรถมือสอง สินเชื่อ และการดูแลรถ</p>'
-              f'<div class="posts">{"".join(post_card(p, "") for p in [x for x in POSTS if x.get("layout") != "magazine"][:4])}</div>'
+    # ---- กล่องข่าวรถใหม่ (บนสุด ใต้ช่องค้นหา) ----
+    mags = [x for x in POSTS if x.get("layout") == "magazine"]
+    others = [x for x in POSTS if x.get("layout") != "magazine"]
+    shown = set()
+    news = ""
+    if mags:
+        lead, side = mags[0], (mags[1:5] + others)[:4]
+        shown = {x["slug"] for x in [lead] + side}
+        img = unsplash(lead["image"], 1000, 560)
+        bg = f' style="background-image:url(&quot;{E(img)}&quot;)"' if img else ""
+        price = f'<span class="mag-price">{E(lead["price"])}</span>' if lead["price"] else ""
+        def side_item(x):
+            t = unsplash(x["image"], 240, 160) if x.get("layout") == "magazine" else ""
+            th = (f'<img src="{E(t)}" alt="" loading="lazy" referrerpolicy="no-referrer">' if t
+                  else f'<span class="nw-ph">{E(x["category"])}</span>')
+            tag = '<span class="nw-new">รถใหม่</span>' if x.get("layout") == "magazine" else f'<span class="nw-cat">{E(x["category"])}</span>'
+            return (f'<a class="nw-item" href="articles/{x["slug"]}.html">{th}<div>{tag}<b>{E(x["title"])}</b>'
+                    f'<time datetime="{x["date"].isoformat()}">{th_date(x["date"])}</time></div></a>')
+        news = (f'<section class="newsbox" id="news"><div class="wrap">'
+                f'<div class="nw-head"><h2>📰 ข่าวรถใหม่</h2><a href="articles/index.html#%E0%B8%A3%E0%B8%96%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88">ดูข่าวทั้งหมด →</a></div>'
+                f'<div class="nw-grid"><a class="nw-lead" href="articles/{lead["slug"]}.html"{bg}><div class="nw-lead-in">'
+                f'<span class="mag-badge">NEW</span><h3>{E(lead["title"])}</h3><p>{E(lead["description"])}</p>'
+                f'<div class="nw-meta">{price}<time datetime="{lead["date"].isoformat()}">{th_date(lead["date"])}</time></div></div></a>'
+                f'<div class="nw-side">{"".join(side_item(x) for x in side)}</div></div></div></section>')
+    rest = [x for x in others if x["slug"] not in shown][:4] or others[:4]
+    latest = (f'<section class="band" id="articles"><div class="wrap"><h2>บทความน่าอ่าน</h2><p class="lead">เคล็ดลับซื้อขายรถมือสอง สินเชื่อ และการดูแลรถ</p>'
+              f'<div class="posts">{"".join(post_card(p, "") for p in rest)}</div>'
               f'<p style="margin-top:14px"><a class="btn btn-line" href="articles/index.html">ดูบทความทั้งหมด</a></p></div></section>') if POSTS else ""
-    mags_home = mag_feature(POSTS, "")
-    if mags_home:
-        mags_home = (f'<section class="band" id="newcars"><div class="wrap">{mags_home}'
-                     f'<p style="margin-top:-8px"><a class="btn btn-line" href="articles/index.html#%E0%B8%A3%E0%B8%96%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88">ดูรถใหม่ทั้งหมด</a></p></div></section>')
-    body = body.replace('<section class="band" id="sell">', links + "\n" + mags_home + "\n" + latest + "\n" + guide + '\n<section class="band" id="sell">')
+    if news:
+        body = body.replace('<main id="buy">', news + '\n<main id="buy">', 1)
+    body = body.replace('<section class="band" id="sell">', links + "\n" + latest + "\n" + guide + '\n<section class="band" id="sell">')
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": C["SITE_NAME"], "url": D + "/", "inLanguage": "th-TH"}
