@@ -159,17 +159,15 @@ def pic_bg(c): return f"hsl({(c['id']*37) % 360} 22% 91%)"
 
 def static_card(c, base):
     tags = "".join(['<span class="tag demo">ตัวอย่าง</span>',
-        '<span class="tag cert">ผ่านการตรวจสภาพ</span>' if c["cert"] else "",
-        '<span class="tag ev">EV</span>' if c["fuel"] == "ไฟฟ้า" else ""])
+        '<span class="tag cert">✓ ตรวจสภาพแล้ว</span>' if c["cert"] else ('<span class="tag ev">EV</span>' if c["fuel"] == "ไฟฟ้า" else "")])
     return f'''<article class="card" data-id="{c["id"]}" data-demo>
   <div class="pic{' has-photo wm' if c.get('wm') else ''}" style="background:{pic_bg(c)}">{wm_html(c) or car_svg(c)}<div class="tags">{tags}</div></div>
   <div class="cbody">
     <h3><a class="cardlink" href="{base}cars/{car_slug(c)}.html">{E(car_name(c))}</a></h3>
     <div class="sub">{E(c["sub"])}</div>
-    <div class="specs"><span>{fmt(c["km"])} กม.</span><span>{c["gear"]}</span><span>{c["fuel"]}</span><span>{c["prov"]}</span></div>
-    <div class="pricerow"><div><div class="price">฿{fmt(c["price"])}</div><div class="monthly">ผ่อนประมาณ ฿{fmt(monthly(c["price"]))}/เดือน</div></div>
-      <div class="plate">{E(c["plate"])}<small>{c["prov"]}</small></div></div>
-    <div class="seller">{"เต็นท์รถ" if c["seller"] == "dealer" else "เจ้าของขายเอง"}</div>
+    <div class="specline">{fmt(c["km"])} กม. · {c["gear"]} · {c["fuel"]}</div>
+    <div class="pricerow"><div class="price">฿{fmt(c["price"])}</div><div class="monthly">ผ่อน ฿{fmt(monthly(c["price"]))}/เดือน</div></div>
+    <div class="seller">{c["prov"]} · {"เต็นท์รถ" if c["seller"] == "dealer" else "เจ้าของขายเอง"}</div>
   </div>
 </article>'''
 

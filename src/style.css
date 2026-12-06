@@ -970,3 +970,68 @@ footer .sister a small{display:block;opacity:.7;font-size:12.5px}
   .brandrow .wrap>*{flex:none}
 }
 .logo small.logo-domain{font:600 12.5px/1.2 var(--body);letter-spacing:.02em;opacity:.65;margin-top:-2px}
+
+/* =========================================================
+   ปรับโฉม ธ.ค. 69: เรียบ ทันสมัย ไม่รก
+   ========================================================= */
+.wrap{max-width:1240px}
+h2{letter-spacing:-.01em}
+.band h2,.newsbox h2,#buy h2{font-size:clamp(20px,2vw,24px)}
+.band .lead{font-size:14.5px}
+.band{padding:36px 0}
+
+/* การ์ดรถ */
+.card{border:1px solid var(--line);box-shadow:none;border-radius:16px}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px -12px rgba(15,23,41,.25)}
+.card .cbody{padding:12px 14px 14px;gap:2px}
+.card h3{font-size:16px;line-height:1.35;margin:0}
+.card .sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.specline{font-size:13px;color:var(--ink);opacity:.75;margin:6px 0 2px}
+.card .pricerow{border-top:0;padding-top:6px;align-items:baseline;gap:8px}
+.card .price{font-size:21px;color:var(--ink)}
+.card .monthly{font-size:12px}
+.card .seller{margin-top:4px;font-size:12px}
+.tags{top:10px;left:10px}
+.tag{font-size:11px;padding:3px 8px;border-radius:6px;backdrop-filter:blur(6px)}
+.tag.demo{background:rgba(15,23,41,.72);color:#fff}
+.tag.cert{background:rgba(22,163,74,.9);color:#fff}
+.card .fav{width:34px;height:34px;box-shadow:none;background:rgba(255,255,255,.9)}
+/* ปุ่มเทียบ + เครดิตภาพ: โชว์ตอนชี้ (คอม) */
+@media(hover:hover){
+  .card .cmp-btn:not(.on){opacity:0;transition:opacity .15s}
+  .card:hover .cmp-btn,.card:focus-within .cmp-btn{opacity:1}
+  .card .wm-credit{opacity:0;transition:opacity .15s}
+  .card:hover .wm-credit{opacity:1}
+}
+.card .pic.wm .cmp-btn{bottom:10px}
+.card .wm-credit{font-size:9px;padding:10px 6px 3px}
+
+/* แถบกรองด้านข้าง */
+.filters{border:1px solid var(--line);box-shadow:none;border-radius:16px}
+.filters .fgroup{border-color:var(--line)}
+
+/* ปุ่มผู้ช่วย AI: เล็กลง สีแบรนด์ */
+.kt-ai-fab{padding:11px 16px;font-size:14px;background:#0f1729;box-shadow:0 8px 24px -8px rgba(15,23,41,.5)}
+.kt-ai-fab:hover{box-shadow:0 12px 28px -8px rgba(15,23,41,.6)}
+.kt-ai-fab span{font-size:16px}
+@media(max-width:640px){.kt-ai-fab{padding:10px 14px;font-size:13.5px;right:12px;bottom:12px}}
+
+/* ส่วนอื่นๆ */
+.newsbox{padding-top:28px}
+.nw-head{border-bottom-width:2px}
+.nw-item{border-color:var(--line)}
+.post{border:1px solid var(--line);box-shadow:none}
+.brandrow .chip,.brandrow button{box-shadow:none}
+/* ดีลเลอร์ตามพื้นที่ + ยี่ห้อ/จังหวัด: เป็นชิปกะทัดรัด */
+.areas{display:flex;flex-wrap:wrap;gap:8px}
+.area{display:inline-flex;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);box-shadow:none;width:auto}
+.area:hover{border-color:var(--amber);transform:none;box-shadow:none}
+.area b{font-weight:500;font-size:14px}
+.area span{font-size:12px}
+#browse .linklist{display:flex;flex-wrap:wrap;gap:6px 8px;columns:auto;list-style:none;padding:0;margin:0}
+#browse .linklist li{margin:0}
+#browse .linklist a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13.5px;text-decoration:none;color:var(--ink)}
+#browse .linklist a:hover{border-color:var(--amber)}
+#browse .linklist span{display:none}
+#browse .linkcols{gap:20px}
+#browse h3{font-size:14px;color:var(--muted);margin:0 0 8px}

@@ -140,23 +140,22 @@ function cmpBar(){
 }
 
 function card(c){
-  const tags=[!c.user?'<span class="tag demo">ตัวอย่าง</span>':"",c.cert?'<span class="tag cert">ผ่านการตรวจสภาพ</span>':"",c.fuel==="ไฟฟ้า"?'<span class="tag ev">EV</span>':"",c.sold?'<span class="tag sold-tag">ขายแล้ว</span>':"",c.user&&!c.sold?'<span class="tag">เจ้าของขายเอง</span>':"",c.days===0?'<span class="tag">ลงวันนี้</span>':""].join("");
+  /* การ์ดแบบเรียบ: ป้ายไม่เกิน 2 อัน สเปกบรรทัดเดียว จังหวัดอยู่บรรทัดผู้ขาย */
+  const tags=[c.sold?'<span class="tag sold-tag">ขายแล้ว</span>':"",!c.user?'<span class="tag demo">ตัวอย่าง</span>':"",c.cert?'<span class="tag cert">✓ ตรวจสภาพแล้ว</span>':(c.fuel==="ไฟฟ้า"?'<span class="tag ev">EV</span>':"")].filter(Boolean).slice(0,2).join("");
+  const on=getCmp().some(x=>x.key===cmpKey(c));
   return `<article class="card${c.sold?" sold":""}" tabindex="0" data-id="${c.id}" aria-label="${c.brand} ${c.model} ราคา ${fmt(c.price)} บาท">
     ${picHTML(c)}<div class="tags">${tags}</div>
       <button class="fav ${favs.has(c.id)?"on":""}" type="button" data-fav="${c.id}" aria-label="บันทึกรถคันนี้" aria-pressed="${favs.has(c.id)}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="${favs.has(c.id)?"currentColor":"none"}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z"/></svg>
       </button>
-      <button class="cmp-btn ${getCmp().some(x=>x.key===cmpKey(c))?"on":""}" type="button" data-cmp="${c.id}" aria-pressed="${getCmp().some(x=>x.key===cmpKey(c))}">เทียบ</button>
+      <button class="cmp-btn ${on?"on":""}" type="button" data-cmp="${c.id}" aria-pressed="${on}">เทียบ</button>
     </div>
     <div class="cbody">
       <h3><a href="${c.url||BASE+"cars/"+slug(c)+".html"}" class="cardlink">${c.year} ${c.brand} ${c.model}</a></h3>
       <div class="sub">${c.sub}</div>
-      <div class="specs"><span>${fmt(c.km)} กม.</span><span>${c.gear}</span><span>${c.fuel}</span><span>${c.prov}</span></div>
-      <div class="pricerow">
-        <div><div class="price">฿${fmt(c.price)}</div><div class="monthly">ผ่อนประมาณ ฿${fmt(monthly(c.price))}/เดือน</div></div>
-        <div class="plate">${esc(c.plate)}<small>${esc(PROV_ABBR[c.prov]||c.prov)}</small></div>
-      </div>
-      <div class="seller">${c.seller==="dealer"?"เต็นท์รถ":"เจ้าของขายเอง"} · ลงประกาศ${c.days===0?"วันนี้":` ${c.days} วันก่อน`}</div>
+      <div class="specline">${fmt(c.km)} กม. · ${c.gear} · ${c.fuel}</div>
+      <div class="pricerow"><div class="price">฿${fmt(c.price)}</div><div class="monthly">ผ่อน ฿${fmt(monthly(c.price))}/เดือน</div></div>
+      <div class="seller">${esc(c.prov)} · ${c.seller==="dealer"?"เต็นท์รถ":"เจ้าของขายเอง"} · ${c.days===0?"วันนี้":`${c.days} วันก่อน`}</div>
     </div>
   </article>`;
 }
