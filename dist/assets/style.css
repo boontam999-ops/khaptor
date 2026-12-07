@@ -803,3 +803,265 @@ fieldset.plain legend{font-weight:700;padding-right:8px}
 .help-faq p{margin:8px 0 0;color:var(--muted);line-height:1.7}
 .help-cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:20px 0 40px;padding:18px 22px;border-radius:20px;background:color-mix(in srgb,var(--amber) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--amber) 30%,var(--line))}
 .help-cta b{display:block;font-size:17px}.help-cta span{color:var(--muted)}
+
+/* ---------- magazine (บทความรถใหม่) ---------- */
+.article.mag{max-width:860px}
+.mag-hero{position:relative;min-height:clamp(380px,58vw,520px);display:flex;flex-direction:column;justify-content:space-between;padding:22px clamp(18px,4vw,40px) 28px;margin:6px 0 0;color:#fff;background:#0b1222 center/cover no-repeat;border-radius:18px;overflow:hidden}
+.mag-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.08) 35%,rgba(5,10,20,.85) 76%,#050a14 100%)}
+.mag-hero>*{position:relative}
+.mag-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 12px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:#e5e7eb}
+.mag-kicker{background:var(--amber);color:#fff;padding:7px 12px;border-radius:4px;letter-spacing:.14em}
+.mag-model{font:800 clamp(40px,9vw,92px)/.95 var(--display);letter-spacing:-.01em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85);margin-bottom:10px;word-break:break-word}
+.mag-hero h1{font:700 clamp(24px,3.8vw,38px)/1.25 var(--display);margin:0 0 10px;color:#fff}
+.mag-deck{font-size:clamp(15px,1.8vw,18px);color:#d1d5db;margin:0 0 14px;max-width:720px}
+.mag-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:#cbd5e1}
+.mag-price{background:#facc15;color:#111;font:700 13px/1 var(--display);padding:6px 10px;border-radius:4px;font-variant-numeric:tabular-nums}
+.mag-price.big{font-size:18px;padding:9px 14px}
+.mag-credit{font-size:12px;color:var(--muted);margin:8px 2px 18px}
+.mag-credit a{color:inherit}
+.article.mag .prose{max-width:none}
+.article.mag .prose>p:first-of-type::first-letter{float:left;font:700 64px/.85 var(--display);color:var(--amber);margin:8px 10px 0 0}
+.article.mag .prose h2{border-top:3px solid var(--ink);padding-top:14px;margin-top:30px}
+.mag-h{font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.mag-specs{background:#0f1729;color:#fff;border-radius:14px;padding:20px 22px;margin:22px 0}
+.mag-specs .mag-h{color:#facc15}
+.mag-specs dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1px;margin:0;background:#263247;border-radius:10px;overflow:hidden}
+.mag-specs dl div{background:#0f1729;padding:10px 12px}
+.mag-specs dt{font-size:12px;color:#94a3b8}
+.mag-specs dd{margin:2px 0 0;font:600 17px/1.35 var(--display)}
+.mag-quote{border:0;background:none;padding:8px 0 8px 18px;margin:26px 0;font:600 clamp(20px,2.6vw,26px)/1.45 var(--display);color:var(--ink);position:relative}
+.mag-quote::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;background:var(--amber);border-radius:3px}
+.mag-verdict{border:2px solid var(--ink);border-radius:14px;padding:20px 22px;margin:26px 0}
+.mag-verdict .vcols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.mag-verdict ul{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+.mag-used{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:18px 20px;margin:22px 0;color:#1f2937}
+.mag-used .mag-h{color:#c2410c}.mag-used p{margin:0 0 8px}.mag-used p:last-child{margin:0}
+.mag-used a{color:#c2410c}
+.mag-src{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+.mag-src a{color:inherit}
+.post.is-mag{padding:0;overflow:hidden}
+.post.is-mag>:not(.mag-cv){margin-left:18px;margin-right:18px}
+.post.is-mag>time{margin-bottom:16px}
+.mag-cv{position:relative;aspect-ratio:2/1;background:#0b1222 linear-gradient(135deg,#0f1729,#2b3648);overflow:hidden}
+.mag-cv img{width:100%;height:100%;object-fit:cover;display:block}
+.mag-badge{position:absolute;top:10px;left:10px;background:var(--amber);color:#fff;font:700 11px/1 var(--display);letter-spacing:.12em;padding:5px 8px;border-radius:3px}
+.mag-cv .mag-price{position:absolute;bottom:10px;right:10px}
+.mag-feature{background:#0f1729;border-radius:18px;padding:18px;margin:14px 0 22px}
+.mag-feature-h{color:#fff;font:700 20px var(--display);margin:0 0 12px}
+.mag-feature-h small{font-size:11px;letter-spacing:.16em;color:#facc15;margin-left:8px}
+@media(prefers-color-scheme:dark){.mag-used{background:#2a1a0e;border-color:#7c2d12;color:#fde7d3}}
+:root[data-theme="dark"] .mag-used{background:#2a1a0e;border-color:#7c2d12;color:#fde7d3}
+@media(max-width:620px){.mag-verdict .vcols{grid-template-columns:1fr}.mag-top span:last-child{display:none}.mag-hero{border-radius:12px}}
+.art-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.art-filters .chip{font:600 14px var(--display);padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.art-filters .chip.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.post[hidden],.mag-feature[hidden]{display:none}
+.newcar-box{display:flex;gap:14px;align-items:stretch;margin:18px 0 10px;background:#0f1729;color:#fff;border-radius:14px;overflow:hidden;text-decoration:none;border:1px solid #263247}
+.newcar-box img{width:180px;object-fit:cover;flex:none}
+.newcar-box>div{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 16px 14px 0}
+.newcar-box>div:first-child{padding-left:16px}
+.newcar-box .mag-badge{position:static;align-self:flex-start;margin-bottom:4px}
+.newcar-box b{font:700 17px var(--display)}
+.newcar-box span:not(.mag-badge){color:#cbd5e1;font-size:14px}
+.newcar-box small{color:#facc15;font-weight:600;margin-top:auto}
+.newcar-box:hover{border-color:var(--amber)}
+@media(max-width:560px){.newcar-box img{width:110px}}
+.mag-feature .posts{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.mag-feature .posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mag-feature .posts{grid-template-columns:1fr}}
+
+/* ---------- ราคาน้ำมันวันนี้ ---------- */
+.fuel-strip{background:#0f1729;color:#e5e7eb;font-size:14px}
+.fuel-strip a{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:9px 0;color:inherit;text-decoration:none}
+.fuel-strip .fs-h{font:700 14px var(--display);color:#facc15}
+.fuel-strip .fs-i b{color:#fff;font-variant-numeric:tabular-nums;margin-left:2px}
+.fuel-strip em{font-style:normal;font-size:12px;margin-left:4px}
+.fuel-strip em.up,.fd.up{color:#f87171}.fuel-strip em.down,.fd.down{color:#4ade80}
+.fuel-strip .fs-more{margin-left:auto;color:#facc15;font-weight:600}
+.fuel-strip[hidden]{display:none}
+.fuel-page h1 span{font-size:.6em;color:var(--muted);font-weight:500;white-space:nowrap}
+.fuel-box{margin:16px 0}
+.fuel-meta{font-size:14px;margin-bottom:8px;color:var(--ink)}
+.fuel-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.fuel-table{width:100%;border-collapse:collapse;font-size:15px}
+.fuel-table th,.fuel-table td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.fuel-table thead th{font-size:13px;color:var(--muted);font-weight:600;background:rgba(127,127,127,.06)}
+.fuel-table tbody tr:last-child>*{border-bottom:0}
+.fuel-table tbody th{font-weight:600}
+.fuel-table .fp{font:700 20px var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+.fuel-table .fp-t{font-variant-numeric:tabular-nums}
+.fd{font-size:13px;font-weight:600;white-space:nowrap}.fd.same{color:var(--muted)}
+.fd.up{color:#dc2626}.fd.down{color:#16a34a}
+.fuel-note{font-size:13px;color:var(--muted);margin-top:8px}
+.fuel-note a{color:inherit}
+@media(max-width:560px){.fuel-strip .fs-more{margin-left:0}.fuel-table th,.fuel-table td{padding:9px 10px}.fuel-table .fp{font-size:17px}}
+
+/* ---------- กล่องข่าวรถใหม่ หน้าแรก ---------- */
+.newsbox{padding:20px 0 6px}
+.nw-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;border-bottom:3px solid var(--ink);padding-bottom:8px}
+.nw-head h2{margin:0;font-size:22px}
+.nw-head a{font-weight:600;font-size:14px;color:var(--amber);text-decoration:none}
+.nw-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.nw-lead{position:relative;display:flex;align-items:flex-end;min-height:330px;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;background:#0f1729 center/cover no-repeat}
+.nw-lead::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(5,10,20,.92) 100%)}
+.nw-lead-in{position:relative;padding:20px 22px}
+.nw-lead .mag-badge{position:static;display:inline-block;margin-bottom:8px}
+.nw-lead h3{font:700 clamp(20px,2.4vw,26px)/1.3 var(--display);margin:0 0 6px;color:#fff}
+.nw-lead p{color:#d1d5db;font-size:14.5px;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nw-meta{display:flex;align-items:center;gap:12px;font-size:13px;color:#cbd5e1}
+.nw-lead:hover h3{text-decoration:underline}
+.nw-side{display:flex;flex-direction:column;gap:10px}
+.nw-item{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.nw-item:hover{border-color:var(--amber)}
+.nw-item img,.nw-ph{width:108px;height:72px;border-radius:8px;object-fit:cover;flex:none;background:#0f1729}
+.nw-ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;color:#facc15;font:700 12px/1.3 var(--display);background:linear-gradient(135deg,#0f1729,#2b3648)}
+.nw-item div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.nw-item b{font:600 15px/1.35 var(--display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nw-item time{font-size:12px;color:var(--muted)}
+.nw-new,.nw-cat{font-size:11px;font-weight:700;letter-spacing:.04em}
+.nw-new{color:var(--amber)}.nw-cat{color:var(--muted)}
+@media(max-width:820px){.nw-grid{grid-template-columns:1fr}.nw-lead{min-height:260px}}
+@media(max-width:820px){.nw-side .nw-item:nth-child(n+3){display:none}}
+
+/* ---------- เว็บในเครือ ---------- */
+footer .sister{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+footer .sister h4{margin:0;width:100%}
+footer .sister a{text-decoration:none;color:inherit}
+footer .sister a b{display:block}
+footer .sister a small{display:block;opacity:.7;font-size:12.5px}
+.sister-box{margin-top:22px;border:1px dashed var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:var(--surface)}
+.sister-box .sb-h{grid-column:1/-1;font-weight:600}
+.sister-box .sb-h small{font-weight:400;color:var(--muted);margin-left:6px;font-size:12.5px}
+.sister-box a{display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.sister-box a:hover{border-color:var(--amber)}
+.sister-box .sb-ic{font-size:24px}
+.sister-box b{display:block;font-size:14.5px}
+.sister-box a small{display:block;color:var(--muted);font-size:12px}
+@media(max-width:900px){.sister-box{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.sister-box{grid-template-columns:1fr}}
+
+/* ---------- hero แบบกะทัดรัด (ปรับใหม่ ธ.ค. 69) ---------- */
+.hero{margin:12px clamp(10px,2vw,24px) 0;border-radius:20px;padding:26px 0 18px}
+.hero h1{font-size:clamp(22px,2.6vw,30px);line-height:1.2;max-width:none;margin:0}
+.hero p{font-size:15px;margin:4px 0 14px;opacity:.7;max-width:none}
+.askbox{max-width:none;margin:0 0 8px;padding:5px 5px 5px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.askbox input{font-size:15px;padding:8px 0}
+.askbox .btn{height:42px;padding:0 18px;font-size:15px}
+.ask-eg{font-size:12.5px;gap:6px;margin:0 0 12px;opacity:.85}
+.ask-eg .ask-try{opacity:.75}
+.ask-eg button{padding:3px 10px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+.searchbox{border-radius:14px;padding:8px;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.searchbox .field label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.searchbox select{height:40px;font-size:14.5px}
+.searchbox .btn{height:40px;padding:0 20px;font-size:15px}
+@media(max-width:900px){.hero{padding:20px 0 14px}}
+@media(max-width:640px){.hero{margin:8px 8px 0;border-radius:16px;padding:16px 0 12px}.hero p{display:none}.hero h1{font-size:21px;margin-bottom:10px}.askbox .btn{padding:0 12px;font-size:14px}}
+.searchbox select{border-radius:10px}
+.sb-more{display:none}
+@media(max-width:640px){
+  .searchbox{grid-template-columns:1fr 1fr;padding:6px;gap:6px}
+  .searchbox .sb-x{display:none}
+  .searchbox.sb-open .sb-x{display:block}
+  .sb-more{display:block;grid-column:span 2;border:0;background:none;color:var(--muted);font:600 13px var(--display);padding:2px 0;cursor:pointer}
+  .searchbox .btn{grid-column:span 2}
+  .ask-eg{display:none}
+  .brandrow .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .brandrow .wrap::-webkit-scrollbar{display:none}
+  .brandrow .wrap>*{flex:none}
+}
+.logo small.logo-domain{font:600 12.5px/1.2 var(--body);letter-spacing:.02em;opacity:.65;margin-top:-2px}
+
+/* =========================================================
+   ปรับโฉม ธ.ค. 69: เรียบ ทันสมัย ไม่รก
+   ========================================================= */
+h2{letter-spacing:-.01em}
+.band h2,.newsbox h2,#buy h2{font-size:clamp(20px,2vw,24px)}
+.band .lead{font-size:14.5px}
+.band{padding:36px 0}
+
+/* การ์ดรถ */
+.card{border:1px solid var(--line);box-shadow:none;border-radius:16px}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px -12px rgba(15,23,41,.25)}
+.card .cbody{padding:12px 14px 14px;gap:2px}
+.card h3{font-size:16px;line-height:1.35;margin:0}
+.card .sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.specline{font-size:13px;color:var(--ink);opacity:.75;margin:6px 0 2px}
+.card .pricerow{border-top:0;padding-top:6px;align-items:baseline;gap:8px}
+.card .price{font-size:21px;color:var(--ink)}
+.card .monthly{font-size:12px}
+.card .seller{margin-top:4px;font-size:12px}
+.tags{top:10px;left:10px}
+.tag{font-size:11px;padding:3px 8px;border-radius:6px;backdrop-filter:blur(6px)}
+.tag.demo{background:rgba(15,23,41,.72);color:#fff}
+.tag.cert{background:rgba(22,163,74,.9);color:#fff}
+.card .fav{width:34px;height:34px;box-shadow:none;background:rgba(255,255,255,.9)}
+/* ปุ่มเทียบ + เครดิตภาพ: โชว์ตอนชี้ (คอม) */
+@media(hover:hover){
+  .card .cmp-btn:not(.on){opacity:0;transition:opacity .15s}
+  .card:hover .cmp-btn,.card:focus-within .cmp-btn{opacity:1}
+  .card .wm-credit{opacity:0;transition:opacity .15s}
+  .card:hover .wm-credit{opacity:1}
+}
+.card .pic.wm .cmp-btn{bottom:10px}
+.card .wm-credit{font-size:9px;padding:10px 6px 3px}
+
+/* แถบกรองด้านข้าง */
+.filters{border:1px solid var(--line);box-shadow:none;border-radius:16px}
+.filters .fgroup{border-color:var(--line)}
+
+/* ปุ่มผู้ช่วย AI: เล็กลง สีแบรนด์ */
+.kt-ai-fab{padding:11px 16px;font-size:14px;background:#0f1729;box-shadow:0 8px 24px -8px rgba(15,23,41,.5)}
+.kt-ai-fab:hover{box-shadow:0 12px 28px -8px rgba(15,23,41,.6)}
+.kt-ai-fab span{font-size:16px}
+@media(max-width:640px){.kt-ai-fab{padding:10px 14px;font-size:13.5px;right:12px;bottom:12px}}
+
+/* ส่วนอื่นๆ */
+.newsbox{padding-top:28px}
+.nw-head{border-bottom-width:2px}
+.nw-item{border-color:var(--line)}
+.post{border:1px solid var(--line);box-shadow:none}
+.brandrow .chip,.brandrow button{box-shadow:none}
+/* ดีลเลอร์ตามพื้นที่ + ยี่ห้อ/จังหวัด: เป็นชิปกะทัดรัด */
+.areas{display:flex;flex-wrap:wrap;gap:8px}
+.area{display:inline-flex;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);box-shadow:none;width:auto}
+.area:hover{border-color:var(--amber);transform:none;box-shadow:none}
+.area b{font-weight:500;font-size:14px}
+.area span{font-size:12px}
+#browse .linklist{display:flex;flex-wrap:wrap;gap:6px 8px;columns:auto;list-style:none;padding:0;margin:0}
+#browse .linklist li{margin:0}
+#browse .linklist a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13.5px;text-decoration:none;color:var(--ink)}
+#browse .linklist a:hover{border-color:var(--amber)}
+#browse .linklist span{display:none}
+#browse .linkcols{gap:20px}
+#browse h3{font-size:14px;color:var(--muted);margin:0 0 8px}
+
+/* ---------- จัดกลาง จัดทรง จัดสี (ธ.ค. 69) ---------- */
+:root{--maxw:1240px;--gut:clamp(16px,3vw,40px)}
+.wrap{max-width:var(--maxw);margin-left:auto;margin-right:auto;padding-left:var(--gut);padding-right:var(--gut)}
+/* ส่วนบน: กว้างเท่าเนื้อหา อยู่กลาง สีกรมท่าเรียบ มีแสงส้มบาง ๆ มุมเดียว */
+.hero{width:calc(min(var(--maxw),100%) - 2*var(--gut));margin:14px auto 0;border-radius:20px;
+  background:radial-gradient(700px 300px at 100% 0%,rgba(255,90,54,.22),transparent 65%),linear-gradient(135deg,#16213a 0%,#0f1729 55%,#0b1222 100%)}
+.hero .wrap{max-width:none;padding-left:clamp(16px,3vw,36px);padding-right:clamp(16px,3vw,36px)}
+.hero h1{letter-spacing:-.01em}
+.ask-eg button{border-color:rgba(255,255,255,.18)}
+/* แถบราคาน้ำมัน: ทรงเดียวกับส่วนบน ต่อใต้ส่วนบน */
+.fuel-strip{width:calc(min(var(--maxw),100%) - 2*var(--gut));margin:8px auto 0;border-radius:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.fuel-strip .wrap{max-width:none;padding-left:18px;padding-right:18px}
+.fuel-strip a{padding:10px 0}
+.fuel-strip .fs-h{color:var(--amber)}
+.fuel-strip .fs-i{color:var(--muted)}
+.fuel-strip .fs-i b{color:var(--ink)}
+.fuel-strip .fs-more{color:var(--amber)}
+.fuel-strip em.up{color:#dc2626}.fuel-strip em.down{color:#16a34a}
+/* ชิปยี่ห้อ: แถวเดียว เลื่อนได้ ไม่ขึ้นสองบรรทัด */
+.brandrow .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:16px;padding-bottom:6px}
+.brandrow .wrap::-webkit-scrollbar{display:none}
+.brandrow .wrap>*{flex:none}
+.chip.on,.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* โทนสีหัวข้อ: กรมท่า + เส้นส้มสั้น */
+.nw-head{border-bottom:1px solid var(--line);position:relative}
+.nw-head::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:3px;background:var(--amber);border-radius:2px}
+@media(max-width:640px){.hero{margin-top:8px;border-radius:16px}.fuel-strip{border-radius:12px}.fuel-strip .wrap{padding-left:12px;padding-right:12px}}
+@media(prefers-color-scheme:dark){.fuel-strip{background:var(--surface)}}
+:root[data-theme="dark"] .fuel-strip{background:var(--surface)}
+.brandrow .wrap{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 60px),transparent);padding-right:60px}

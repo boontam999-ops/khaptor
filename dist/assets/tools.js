@@ -319,8 +319,30 @@ function qsPrefill(){
   q.forEach((val,key)=>{const e=$(key);if(e&&/^[a-zA-Z0-9]+$/.test(key))e.value=val});
 }
 
+/* ราคาน้ำมันวันนี้ (จาก /api/fuel) เติมให้อัตโนมัติ ถ้าผู้ใช้ไม่ได้ส่งค่ามาทางลิงก์ */
+function pickFuel(items,kind){
+  const ok=items.filter(o=>!/พรีเมียม|premium|98/i.test(o.name));
+  if(kind==="diesel")return(ok.find(o=>/ไฮดีเซล S|^ดีเซล$|B7/i.test(o.name))||ok.find(o=>o.group==="diesel"));
+  return ok.find(o=>o.group==="g95")||ok.find(o=>o.group==="g91");
+}
+function fillFuel(map){
+  const qs=new URLSearchParams(location.search);
+  fetch("../api/fuel").then(r=>r.ok?r.json():null).then(d=>{
+    if(!d||!d.items)return;
+    Object.entries(map).forEach(([id,kind])=>{
+      const el=$(id),o=pickFuel(d.items,kind);
+      if(!el||!o||qs.has(id))return;
+      el.value=o.today.toFixed(2);el.dispatchEvent(new Event("input",{bubbles:true}));
+      const hint=el.closest(".field")&&el.closest(".field").querySelector(".hint,small");
+      if(hint)hint.innerHTML='ราคา'+o.name.replace(/[<>&]/g,"")+' วันนี้ ('+d.date+') · <a href="../fuel-price.html">ดูราคาน้ำมันทุกชนิด</a>';
+    });
+  }).catch(()=>{});
+}
+
 document.addEventListener("DOMContentLoaded",()=>{
   qsPrefill();
+  if(TOOL==="fuel-cost")fillFuel({fPrice:"g95"});
+  if(TOOL==="compare")fillFuel({sGas:"g95",sDiesel:"diesel"});
   if(TOOL==="car-tax")bind(["tType","tCC","tKg","tYear","tLate","tCmi","tEvDisc"],carTax);
   if(TOOL==="transfer-fee")bind(["xPrice","xPlate","xBook","xPayer","xAgent"],transfer);
   if(TOOL==="afford")bind(["aInc","aDebt","aDown","aRate","aMonths","aStyle"],afford);
