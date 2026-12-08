@@ -6,3 +6,4 @@
 - 2026-12-06 | Mitsubishi Xforce HEV Max รุ่นย่อยใหม่ (2026) | mitsubishi-xforce-hev-max-2026-launch-price | https://www.mitsubishi-motors.co.th/th/cars/xforce-hev
 - 2026-12-06 | GWM ORA 5 PLUS EV / HEV (2026) | gwm-ora-5-plus-2026-launch-price | https://www.gwm.co.th/th/models/ora-5-plus-hev
 - 2026-12-08 | Toyota Hilux Travo Z Edition (2026) | toyota-hilux-travo-z-edition-2026-launch-price | https://www.toyota.co.th/en/model/hilux_travo_zedition/specification
+- 2026-12-08 | Honda CR-V e:HEV HRC TrailSport รุ่นย่อยใหม่ (2026) | honda-cr-v-hrc-trailsport-2026-launch-price | https://www.honda.co.th/en/crv
