@@ -7,3 +7,4 @@
 - 2026-12-06 | GWM ORA 5 PLUS EV / HEV (2026) | gwm-ora-5-plus-2026-launch-price | https://www.gwm.co.th/th/models/ora-5-plus-hev
 - 2026-12-08 | Toyota Hilux Travo Z Edition (2026) | toyota-hilux-travo-z-edition-2026-launch-price | https://www.toyota.co.th/en/model/hilux_travo_zedition/specification
 - 2026-12-08 | Honda CR-V e:HEV HRC TrailSport รุ่นย่อยใหม่ (2026) | honda-cr-v-hrc-trailsport-2026-launch-price | https://www.honda.co.th/en/crv
+- 2026-12-09 | XPENG L05 (2026) | xpeng-l05-2026-launch-price | https://xpeng.co.th/news/the-new-xpeng-l05-next-gen-ai-family-suv/
