@@ -8,3 +8,5 @@
 - 2026-12-08 | Toyota Hilux Travo Z Edition (2026) | toyota-hilux-travo-z-edition-2026-launch-price | https://www.toyota.co.th/en/model/hilux_travo_zedition/specification
 - 2026-12-08 | Honda CR-V e:HEV HRC TrailSport รุ่นย่อยใหม่ (2026) | honda-cr-v-hrc-trailsport-2026-launch-price | https://www.honda.co.th/en/crv
 - 2026-12-09 | XPENG L05 (2026) | xpeng-l05-2026-launch-price | https://xpeng.co.th/news/the-new-xpeng-l05-next-gen-ai-family-suv/
+- 2026-12-10 | GAC AION i60 (2026) | gac-aion-i60-2026-launch-price | https://www.gacgroup.com/th-th/suv/aion-i60
+- 2026-12-10 | Mercedes-Benz GLC Electric (GLC 300 4MATIC Electric) (2026) | mercedes-benz-glc-electric-2026-launch-price | https://www.mercedes-benz.co.th/th/passengercars/models/suv/glc-electric/overview.html
