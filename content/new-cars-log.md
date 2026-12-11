@@ -10,3 +10,5 @@
 - 2026-12-09 | XPENG L05 (2026) | xpeng-l05-2026-launch-price | https://xpeng.co.th/news/the-new-xpeng-l05-next-gen-ai-family-suv/
 - 2026-12-10 | GAC AION i60 (2026) | gac-aion-i60-2026-launch-price | https://www.gacgroup.com/th-th/suv/aion-i60
 - 2026-12-10 | Mercedes-Benz GLC Electric (GLC 300 4MATIC Electric) (2026) | mercedes-benz-glc-electric-2026-launch-price | https://www.mercedes-benz.co.th/th/passengercars/models/suv/glc-electric/overview.html
+- 2026-12-11 | Nissan Elgrand e-POWER (2026) | nissan-elgrand-e-power-2026-launch-price | https://asean.nissannews.com/en/releases/nissan-officially-launches-the-all-new-nissan-elgrand-e-power-its-flagship-premium-mpv-in-thailand
+- 2026-12-11 | MG MAXUS 7 MY2027 (2027) | mg-maxus-7-my2027-launch-price | https://www.mgcars.com/th/promotions/NEW-MG-MAXUS-7-MY2027-Promotion
