@@ -12,3 +12,4 @@
 - 2026-12-10 | Mercedes-Benz GLC Electric (GLC 300 4MATIC Electric) (2026) | mercedes-benz-glc-electric-2026-launch-price | https://www.mercedes-benz.co.th/th/passengercars/models/suv/glc-electric/overview.html
 - 2026-12-11 | Nissan Elgrand e-POWER (2026) | nissan-elgrand-e-power-2026-launch-price | https://asean.nissannews.com/en/releases/nissan-officially-launches-the-all-new-nissan-elgrand-e-power-its-flagship-premium-mpv-in-thailand
 - 2026-12-11 | MG MAXUS 7 MY2027 (2027) | mg-maxus-7-my2027-launch-price | https://www.mgcars.com/th/promotions/NEW-MG-MAXUS-7-MY2027-Promotion
+- 2026-12-12 | HONGQI EHS4 (2026) | hongqi-ehs4-2026-launch-price | https://www.hongqithailand.com/en/car/4
