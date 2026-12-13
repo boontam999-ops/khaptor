@@ -14,3 +14,4 @@
 - 2026-12-11 | MG MAXUS 7 MY2027 (2027) | mg-maxus-7-my2027-launch-price | https://www.mgcars.com/th/promotions/NEW-MG-MAXUS-7-MY2027-Promotion
 - 2026-12-12 | HONGQI EHS4 (2026) | hongqi-ehs4-2026-launch-price | https://www.hongqithailand.com/en/car/4
 - 2026-12-13 | BYD SEALION 7 รุ่นย่อยใหม่ Dynamic / Extended RWD (2026) | byd-sealion-7-my2026-new-variants-launch-price | https://reverautomotive.com/en/model/sealion7/overview
+- 2026-12-13 | OMODA 4 EV LONG RANGE URBAN+ (2026) | omoda-4-ev-2026-launch-price | https://www.omodajaecoo.co.th/en/promotion/oj-evolve-everyday-en
