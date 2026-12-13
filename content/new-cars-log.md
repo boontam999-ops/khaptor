@@ -13,3 +13,4 @@
 - 2026-12-11 | Nissan Elgrand e-POWER (2026) | nissan-elgrand-e-power-2026-launch-price | https://asean.nissannews.com/en/releases/nissan-officially-launches-the-all-new-nissan-elgrand-e-power-its-flagship-premium-mpv-in-thailand
 - 2026-12-11 | MG MAXUS 7 MY2027 (2027) | mg-maxus-7-my2027-launch-price | https://www.mgcars.com/th/promotions/NEW-MG-MAXUS-7-MY2027-Promotion
 - 2026-12-12 | HONGQI EHS4 (2026) | hongqi-ehs4-2026-launch-price | https://www.hongqithailand.com/en/car/4
+- 2026-12-13 | BYD SEALION 7 รุ่นย่อยใหม่ Dynamic / Extended RWD (2026) | byd-sealion-7-my2026-new-variants-launch-price | https://reverautomotive.com/en/model/sealion7/overview
