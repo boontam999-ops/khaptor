@@ -15,3 +15,4 @@
 - 2026-12-12 | HONGQI EHS4 (2026) | hongqi-ehs4-2026-launch-price | https://www.hongqithailand.com/en/car/4
 - 2026-12-13 | BYD SEALION 7 รุ่นย่อยใหม่ Dynamic / Extended RWD (2026) | byd-sealion-7-my2026-new-variants-launch-price | https://reverautomotive.com/en/model/sealion7/overview
 - 2026-12-13 | OMODA 4 EV LONG RANGE URBAN+ (2026) | omoda-4-ev-2026-launch-price | https://www.omodajaecoo.co.th/en/promotion/oj-evolve-everyday-en
+- 2026-12-15 | BMW iX1 eDrive20L M Sport Pro รุ่นย่อยใหม่ (2026) | bmw-ix1-edrive20l-m-sport-pro-2026-launch-price | https://www.bmw.co.th/th/topics/price-list.html
